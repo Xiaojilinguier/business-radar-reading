@@ -15,6 +15,417 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-
 .plan{display:grid;gap:9px;margin:0 0 20px;font-size:14px;line-height:1.75}.plan div{display:grid;grid-template-columns:64px 1fr;gap:9px}.plan b{font-weight:500;color:var(--muted)}.readiness{display:inline-block;background:#e5ecdf;color:var(--green);padding:2px 9px;border-radius:4px;font-size:12px}.feedback{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.feedback summary{font-size:12px}.reader-form{display:grid;gap:10px;margin:16px 0}.reader-form label{display:grid;gap:5px;font-size:13px;color:var(--muted)}.reader-form input:not([type=checkbox]),.reader-form select,.reader-form textarea{width:100%;padding:10px;border:1px solid var(--line);background:#fffefa;border-radius:6px;font-size:14px;line-height:1.7;font-family:inherit;color:var(--ink)}.reader-form textarea{min-height:78px;font-family:inherit}.reader-form button{justify-self:start;border:1px solid var(--line);border-radius:6px;background:var(--green);color:white;padding:7px 18px;font-size:13px}.reader-form .check{display:flex;align-items:center;gap:8px}.profile-list{padding-left:22px;font-size:15px}.profile-list li{margin:8px 0}.feedback-state{color:var(--green);font-size:12px;margin-top:10px}.profile-note{margin:20px 0;padding:16px 20px;border-left:3px solid #a6b49c;background:var(--tint);font-size:14px}.profile-actions{display:flex;gap:12px;align-items:center}.profile-actions button{font-size:12px;border:1px solid var(--line);padding:3px 12px;background:transparent;border-radius:5px;color:var(--muted)}
 
 .lead-hero{padding:42px 0 18px}.lead-hero h1{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:34px;line-height:1.45;margin:10px 0 12px}.lead-warning{display:inline-block;background:#f3e6d6;color:#7a4b1e;border:1px solid #dfc7a8;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:650;letter-spacing:.4px}.lead-date{display:flex;align-items:end;gap:10px;margin:18px 0}.lead-date label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.lead-date input{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fffefa;font:inherit}.lead-date button{border:1px solid var(--green);border-radius:6px;background:var(--green);color:#fff;padding:8px 18px;font-size:13px}.lead-list{display:grid;gap:24px;margin:22px 0 40px}.lead-card{background:#fffefa;border:1px solid var(--line);border-left:5px solid #b98a54;border-radius:12px;padding:28px}.lead-card h2{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:25px;line-height:1.5;margin:12px 0}.lead-card h3{font-size:14px;color:var(--green);margin:24px 0 10px;letter-spacing:.4px}.lead-card p{font-size:14px;line-height:1.85;color:#405044}.lead-card blockquote{margin:8px 0;background:#f2f1e9;padding:12px 16px;border-left:3px solid #c9b79e;font-size:14px}.lead-evidence{padding-left:22px}.lead-evidence li{margin:10px 0}.lead-evidence li:target{background:#f6efe2;outline:2px solid #b98a54;outline-offset:6px}.lead-dims table{border-collapse:collapse;width:100%;font-size:13px}.lead-dims th,.lead-dims td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.lead-dims th{width:74px;color:var(--muted);font-weight:500}.status-pass{color:#2f6b45;font-weight:650}.status-unknown{color:#8a5a26;font-weight:650}.status-fail{color:#9a3737;font-weight:650}.lead-actions{padding-left:22px}.lead-actions li{margin:12px 0}.lead-actions p{margin:5px 0}
+
+@font-face{font-family:Inter;src:url('/business-radar-reading/assets/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+.commercial-detail{overflow-wrap:anywhere}
+.commercial-body,.commercial-index{background:#fff;border:1px solid var(--line)}
+.commercial-layout{display:grid;align-items:start}
+.commercial-body{grid-row:1;min-width:0}
+.commercial-index{grid-row:1;position:sticky}
+.commercial-index summary,.commercial-audit summary,.commercial-lead-audit summary{cursor:pointer}
+.commercial-body>section{margin:0;border-bottom:1px solid var(--line)}
+.commercial-body h2,.commercial-body h3{font-family:inherit;margin:0 0 10px;color:var(--ink)}
+.commercial-body h3{font-size:16px}
+.commercial-body p{white-space:pre-line}
+.commercial-body ol,.commercial-body ul{padding-left:1.4em}
+.commercial-money,.commercial-rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.commercial-rivals{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.commercial-money div,.commercial-rivals article{border:1px solid var(--line);min-width:0;margin:0}
+.commercial-money strong{display:block;font-variant-numeric:tabular-nums}
+.commercial-steps dl{margin:4px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.commercial-steps dd{margin:0}.commercial-steps dt{color:var(--muted)}
+.commercial-detail .ref,.commercial-body .source a,.commercial-rivals a{text-decoration:underline}
+.commercial-detail :focus-visible,.commercial-card :focus-visible,.lead-list :focus-visible{
+  outline:2px solid #245ac2;outline-offset:4px
+}
+.commercial-detail .save,.commercial-card .save,.commercial-detail .back,.commercial-card .read{
+  display:inline-block;padding:6px 15px;border:1px solid #cfcfcf;border-radius:999px;background:#fff;color:#171717
+}
+.commercial-card .read,.commercial-detail .save.on{background:#fff;color:#2456b3;border-color:#dce4f3}
+.commercial-detail .back:hover,.commercial-detail .save:hover,.commercial-card .save:hover{border-color:#98a6bf}
+.commercial-card h3,.lead-list .lead-card h2{font-family:inherit;color:var(--ink)}
+
+body:has(.edition-hero,.commercial-detail,.lead-hero) {
+  --paper:#f5f6f8;--ink:#17191f;--muted:#5c6472;--line:#e1e4ea;--green:#2456b3;--tint:#edf2fb;
+  font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;
+}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:min(1224px,calc(100% - 72px))}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:77px;border-bottom-color:var(--line)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:20px;letter-spacing:.06em}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:6px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{border-radius:999px;padding:7px 15px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a:hover{background:#eaedf2;color:var(--ink)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active{background:#eaedf2;color:var(--ink)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active:after{display:none}
+.edition-hero,.commercial-hero,.lead-hero {
+  color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:clamp(27px,5vw,62px);
+}
+.edition-hero{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:23px;margin:30px 0 18px;
+  padding-block:clamp(37px,6vw,76px);
+}
+.edition-hero .reader-actions{justify-content:center}
+.edition-hero h1,.commercial-hero h1,.lead-hero h1{
+  font-family:inherit;font-size:clamp(32px,5.3vw,66px);line-height:1.13;letter-spacing:-.033em;
+  margin:12px 0 17px;font-weight:720;color:var(--ink);max-width:16em;text-wrap:balance;
+}
+.edition-hero p,.commercial-hero p,.lead-hero p{color:var(--muted);max-width:38em}
+.edition-hero h1,.edition-hero p{margin-inline:auto}
+.edition-hero .eyebrow,.commercial-hero .small{color:var(--muted);letter-spacing:.04em;font-weight:620}
+.edition-hero .datebox{
+  display:flex;align-items:baseline;justify-content:center;gap:7px;
+  min-width:0;padding:0;border:0;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.edition-hero .datebox b{font:650 15px/1.25 Inter,system-ui,sans-serif;color:var(--ink)}
+.reader-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.reader-actions a{
+  display:inline-flex;align-items:center;min-height:44px;padding:7px 18px;border-radius:999px;
+  border:1px solid #dce4f3;background:#fff;color:#2456b3;font-weight:620;font-size:14px;
+  transition:background-color .18s,border-color .18s;
+}
+.reader-actions a:hover{background:#eff4fd;border-color:#d0ddef}
+.reader-actions a:focus-visible,.commercial-hero .reader-actions a:focus-visible{outline-color:#245ac2}
+.reader-actions a.reader-primary{background:#245ac2;border-color:#245ac2;color:#fff}
+.reader-actions a.reader-primary:hover{background:#1c4ba5;border-color:#1c4ba5}
+.commercial-detail,.commercial-card,.lead-list{--ink:#17191f;--muted:#5c6472;--line:#e1e4ea;--green:#2456b3;--tint:#edf2fb}
+.commercial-detail{margin:25px 0 70px}
+.commercial-detail .back{padding:5px 12px;background:#fff;border-color:var(--line);color:var(--muted)}
+.commercial-hero{margin:16px 0 22px}
+.commercial-hero > p:first-child{display:inline-flex;background:#f1f3f6;border-radius:999px;padding:3px 12px}
+.commercial-hero h1{max-width:16em;font-size:clamp(30px,4.7vw,58px);margin-top:13px}
+.commercial-hero p:not(.small){max-width:40em;font-size:clamp(15px,1.5vw,18px)}
+.commercial-glance{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:#fff;
+  border:1px solid var(--line);border-radius:17px;overflow:hidden;margin-bottom:30px;
+}
+.commercial-glance div{padding:14px 22px;min-width:0}
+.commercial-glance div+div{border-left:1px solid var(--line)}
+.commercial-glance dt{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.04em}
+.commercial-glance dd{margin:2px 0 0;font-size:15px;font-weight:625;line-height:1.6}
+.commercial-layout{grid-template-columns:minmax(178px,215px) minmax(0,1fr);gap:28px}
+.commercial-index{grid-column:1;padding:16px;border-radius:17px;top:20px}
+.commercial-index summary{padding:5px 8px;margin:0 0 4px}
+.commercial-index ul{list-style:none;margin:3px 0 0;padding:0}
+.commercial-index a{display:block;border-radius:8px;color:var(--muted);padding:5px 9px;font-size:14px;line-height:1.55}
+.commercial-index a:hover,.commercial-index a:focus-visible,.commercial-index a[aria-current=location]{
+  background:var(--tint);color:var(--green);
+}
+.commercial-index a[aria-current=location]{font-weight:680}
+.commercial-body{grid-column:2;padding:0 clamp(22px,4.2vw,62px);border-radius:22px}
+.commercial-body>section{padding:34px 0;scroll-margin-top:18px}
+.commercial-body>section:last-of-type{border-bottom:0}
+.commercial-body h2{font-size:clamp(23px,2.8vw,30px);line-height:1.25;letter-spacing:-.02em;margin-bottom:20px}
+.commercial-body h3{margin-top:16px}
+.commercial-body p{color:#414755;line-height:1.9;margin:8px 0 12px}
+.commercial-body p b,.commercial-steps li>b{color:var(--ink)}
+.commercial-money,.commercial-rivals{gap:12px;margin:10px 0 18px}
+.commercial-money div,.commercial-rivals article{border-radius:14px;background:#f8f9fb;padding:15px}
+.commercial-money .base{background:var(--tint);border-color:#d7e2f8}
+.commercial-money .base strong{color:var(--green)}
+.commercial-money strong{font-size:clamp(20px,2vw,28px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.commercial-body .commercial-steps{padding-left:1.7em}
+.commercial-steps>li{margin:14px 0;border:1px solid var(--line);border-radius:13px;background:#f8f9fb;padding:12px 15px}
+.commercial-steps>li::marker{color:var(--muted);font-weight:730}
+.commercial-steps dl{margin-top:7px}
+.commercial-sources .source{
+  margin:12px 0;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;scroll-margin-top:20px;
+}
+.commercial-sources .source:target{border-color:#809fd8;box-shadow:0 0 0 3px #e6eefc}
+.commercial-sources .source>a{color:var(--green);font-weight:680;text-decoration-thickness:1px;text-underline-offset:3px}
+.commercial-sources blockquote,.lead-list .lead-card blockquote{
+  background:#f0f2f6;border-left:2px solid #ccd5e5;color:#414755;padding:11px 14px;margin:8px 0 12px;border-radius:0 8px 8px 0
+}
+.commercial-audit,.commercial-lead-audit{
+  background:#f8f9fb;border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin-top:15px;
+}
+.commercial-audit summary,.commercial-lead-audit summary{color:var(--ink);font-weight:660;min-height:30px}
+.commercial-detail .article-actions{margin:12px 0 22px}
+.section-head:has(+.business-cards){margin-top:32px}
+.section-head:has(+.business-cards) h2{font-size:25px;letter-spacing:-.02em;color:var(--ink)}
+.edition-hero ~ .business-cards:has(>.commercial-card){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;
+}
+.edition-hero ~ .business-cards:has(>.commercial-card)>.card{grid-column:auto}
+.commercial-card,.lead-list .lead-card{
+  border:1px solid var(--line);border-radius:20px;background:#fff;overflow-wrap:anywhere;
+}
+.commercial-card .kicker{color:var(--muted);font-weight:670}
+.commercial-card h3{line-height:1.35;letter-spacing:-.018em}
+.commercial-card .read:hover{background:#eff4fd;border-color:#d0ddef}
+.commercial-card .commercial-card-profit{font-weight:670;color:var(--ink)}
+.lead-hero{margin:30px 0 24px}
+.lead-hero h1{font-size:clamp(35px,5.1vw,58px)}
+.lead-hero p{font-size:16px}
+.lead-hero .lead-warning{background:#f8f4ec;color:#725220;border-color:#e9dfce;font-size:13px}
+.lead-hero .lead-date{margin:16px 0 0}
+.lead-hero .lead-date label,.lead-hero .lead-date summary{color:var(--muted)}
+.lead-hero .lead-date button{background:#245ac2;border-color:#245ac2;border-radius:999px;color:#fff;font-weight:680}
+.lead-hero .lead-date input{color:var(--ink);background:#fff;border-color:var(--line)}
+.lead-list{gap:18px}
+.lead-list .lead-card{padding:clamp(17px,4vw,30px);border-left:1px solid var(--line)}
+.lead-list .lead-card h2{font-size:clamp(22px,3.2vw,30px);line-height:1.33;letter-spacing:-.018em}
+.lead-list .lead-card p{font-size:15px;color:#414755}
+.lead-list .lead-card .lead-warning{margin:0;color:#734417;background:#fcf2e2;border-color:#efdfc5;font-size:12px}
+.lead-list .lead-dims{overflow-x:auto}
+.lead-list .lead-dims table{min-width:410px}
+@media(max-width:760px){
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 30px)}
+  .edition-hero,.commercial-hero,.lead-hero{border-radius:20px}
+  .edition-hero h1,.commercial-hero h1,.commercial-hero p:not(.small){max-width:100%}
+  .edition-hero{gap:18px}
+  .commercial-glance{grid-template-columns:1fr;margin-bottom:17px}
+  .commercial-glance div{padding:11px 16px}
+  .commercial-glance div+div{border-left:0;border-top:1px solid var(--line)}
+  .commercial-layout{display:flex;flex-direction:column;gap:12px}
+  .commercial-layout>*{width:100%}
+  .commercial-index{position:static;order:-1;padding:10px 13px}
+  .commercial-body{border-radius:17px}
+  .commercial-body>section{padding:26px 0}
+  .commercial-money,.commercial-rivals{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 24px)}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:auto;min-height:70px;padding:8px 0;flex-wrap:wrap}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:0;flex-wrap:wrap}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{padding:4px 8px;font-size:12px}
+  .edition-hero,.lead-hero{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reader-actions a{transition:none}}
+
+@font-face{font-family:InterBrand;src:url('/business-radar-reading/assets/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --paper:#f5f6fa;--ink:#18223a;--muted:#526078;--line:#dfe5f1;--soft:#edf1fb;--green:#344fb0;--tint:#eaf0ff;
+  --radius:18px;--radius-sm:12px;--shadow:0 1px 2px rgba(24,34,58,.04),0 12px 30px rgba(42,60,111,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 InterBrand,Inter,-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0a0a0b;outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,calc(100% - 64px));margin:0 auto}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:17px;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.mark{width:22px;height:22px;color:#0a0a0b}
+nav{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:520}
+nav a{color:var(--muted);padding:7px 13px;border-radius:999px;transition:background .16s,color .16s}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.active{background:var(--soft);color:var(--ink);font-weight:620}
+nav a.active:after{display:none}
+.hero{padding:76px 0 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;border:0}
+.eyebrow{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',-apple-system,sans-serif;font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.hero h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.045em;font-weight:700;margin:0;max-width:16em;text-wrap:balance;color:var(--ink)}
+.hero p{color:var(--muted);font-size:17px;margin:0;max-width:38em}
+.datebox{border:0;padding:0;min-width:0;display:flex;align-items:baseline;gap:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.datebox b{font:600 15px/1.3 InterBrand,Inter,sans-serif;color:var(--ink)}
+.section-head{margin:34px 0 16px;display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin:0;color:var(--muted)}
+.section-head span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;position:relative;transition:border-color .18s,box-shadow .18s,transform .18s}
+.card:hover{border-color:#d9d9de;box-shadow:var(--shadow);transform:translateY(-2px)}
+.card.lead{grid-column:1/-1;background:var(--soft);border-color:transparent;padding:34px}
+.kicker{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:520}
+.kind{font-weight:650;color:var(--ink);letter-spacing:.02em}
+.card h3{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:22px;line-height:1.32;letter-spacing:-.025em;margin:14px 0 12px;font-weight:650}
+.card.lead h3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.035em;max-width:18em}
+.card p{margin:0 0 20px;line-height:1.75;font-size:15px;color:#52525b}
+.card .bottom{border-top:1px solid var(--line);padding-top:16px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px}
+.read{display:inline-flex;align-items:center;gap:6px;background:#0a0a0b;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;transition:opacity .16s;text-decoration:none}
+.read:hover{opacity:.85;text-decoration:none}
+.save{border:1px solid var(--line);background:#fff;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12px}
+.save:hover{color:var(--ink);border-color:#d4d4d8}
+.save.on{background:var(--soft);color:var(--ink)}
+.news-grid{grid-template-columns:1fr 1fr;gap:0 40px}
+.news{border-top:1px solid var(--line);padding:24px 0}
+.news h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;font-weight:620;margin:8px 0}
+.news p{color:#52525b;font-size:14px;line-height:1.75}
+.notice,.empty{border:1px solid var(--line);border-radius:var(--radius);padding:26px;color:var(--muted);background:#fff}
+.notice{background:var(--soft);border-color:transparent;padding:12px 18px;font-size:13px}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:6px;letter-spacing:-.02em}
+.more{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:13px;color:var(--muted)}
+.archive{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:14px}
+.archive a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+footer a:hover{color:var(--ink);text-decoration:underline}
+.article{max-width:760px;margin:44px auto 20px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--muted);background:#fff}
+.back:hover{color:var(--ink);border-color:#d4d4d8}
+.article h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(30px,4.4vw,46px);line-height:1.16;letter-spacing:-.04em;font-weight:700;margin:22px 0 18px}
+.article .intro{font-size:19px;line-height:1.7;color:#52525b;padding-bottom:26px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+.article section{margin-top:34px}
+.article h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:650}
+.article section p{color:#3f3f46;line-height:1.85;margin:0}
+.article .limitation{border:0;border-left:2px solid #0a0a0b;background:var(--soft);border-radius:0 12px 12px 0;padding:16px 20px}
+.ref{color:var(--ink);font-size:11px;vertical-align:super;text-decoration:underline;text-underline-offset:2px}
+.sourcebox{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:14px}
+.sourcebox h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.source{border-bottom:1px solid var(--line);padding:18px 0;scroll-margin-top:24px}
+.source a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.source p{margin:8px 0;color:#52525b}
+.small{font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details summary:hover{color:var(--ink)}
+blockquote{margin:12px 0;background:var(--soft);border:0;border-radius:12px;padding:14px 18px;color:#52525b;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.article-actions{border-top:1px solid var(--line);margin-top:38px;padding-top:18px}
+.article-actions .save{font-size:13px;padding:8px 16px}
+.plan{display:grid;gap:8px;margin:0 0 18px;font-size:14px;line-height:1.7}
+.plan div{display:grid;grid-template-columns:82px 1fr;gap:10px}
+.plan b{font-weight:560;color:var(--muted)}
+.readiness{display:inline-flex;background:var(--soft);color:var(--ink);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px}
+.reader-form input:not([type=checkbox]),.reader-form select,.reader-form textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);width:100%}
+.reader-form button{border:0;border-radius:999px;background:#0a0a0b;color:#fff;padding:9px 18px;font-size:13px;font-weight:600}
+.profile-note{border:0;border-left:2px solid #0a0a0b;background:var(--soft);border-radius:0 12px 12px 0;padding:16px 20px}
+.lead-hero{padding:56px 0 8px;text-align:left}
+.lead-hero h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(30px,4.4vw,44px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 12px;font-weight:700}
+.lead-warning{display:inline-flex;background:#fff3e6;color:#8a4b12;border:1px solid #f2d4b3;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:620}
+.lead-hero .lead-date{margin-top:18px}
+.lead-hero .lead-date input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font:inherit;font-size:13px;color:var(--ink)}
+.lead-hero .lead-date button{background:#0a0a0b;border:1px solid #0a0a0b;border-radius:999px;color:#fff;padding:9px 18px;font-size:13px;font-weight:600}
+.lead-hero .lead-date button:hover{opacity:.86}
+.lead-list{gap:16px}
+.lead-card{border:1px solid var(--line);border-left:0;border-radius:var(--radius);background:#fff;padding:30px;transition:border-color .18s,box-shadow .18s}
+.lead-card:hover{border-color:#d9d9de;box-shadow:var(--shadow)}
+.lead-card h2{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:26px;line-height:1.25;letter-spacing:-.03em;font-weight:680;margin:12px 0}
+.lead-card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:26px 0 10px}
+.lead-card p{color:#52525b;font-size:14px;line-height:1.78}
+.lead-card blockquote{background:var(--soft);border:0;border-radius:12px;padding:12px 16px;font-size:13px}
+.lead-dims table{font-size:13px;border-collapse:collapse;width:100%}
+.lead-dims th,.lead-dims td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.lead-dims th{color:var(--muted);font-weight:500;width:80px}
+.status-pass{color:#0a0a0b;font-weight:650}.status-unknown{color:#8a4b12;font-weight:650}.status-fail{color:#9a3737;font-weight:650}
+.lead-actions li{margin:12px 0}
+.admin-links a{border:1px solid var(--line);border-radius:14px;background:#fff}
+body:has(.edition-hero,.commercial-detail,.lead-hero) {
+  --paper:#f5f6fa;--ink:#18223a;--muted:#526078;--line:#dfe5f1;--soft:#edf1fb;--green:#344fb0;--tint:#eaf0ff;
+  background:var(--paper);font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;
+}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:min(1160px,calc(100% - 64px))}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:67px;border-bottom-color:var(--line)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:17px;letter-spacing:-.02em}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:4px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{border-radius:999px;padding:7px 13px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active{background:var(--tint);color:var(--green)}
+.top .mark{color:var(--green)}
+.edition-hero,.commercial-hero,.lead-hero{border:1px solid var(--line);border-radius:26px}
+.edition-hero{
+  background:linear-gradient(118deg,#e2ebff 2%,#eef0ff 60%,#e7def6 100%);border-color:#dce3f7;
+  display:grid;justify-items:center;gap:24px;margin:24px 0 14px;padding:clamp(34px,5vw,64px) 24px;
+}
+.edition-hero h1,.commercial-hero h1,.lead-hero h1{
+  font-size:clamp(36px,5.9vw,68px);line-height:1.12;letter-spacing:-.045em;font-weight:710;
+  max-width:16em;margin:0;text-wrap:balance;
+}
+.edition-hero p,.commercial-hero p,.lead-hero p{color:var(--muted);max-width:43em;margin:0}
+.edition-hero .eyebrow{color:#425aa5;letter-spacing:.12em;font-weight:700;font-size:12px;margin:0 auto 11px}
+.edition-hero h1{margin:0 auto 14px}
+.edition-hero .datebox{
+  display:flex;gap:8px;border:0;padding:0;color:var(--muted);justify-content:center;line-height:1.35
+}
+.edition-hero .datebox b{font:650 15px/1.3 InterBrand,Inter,sans-serif;color:var(--ink)}
+.reader-actions a{border-color:#cfd9f0;background:#f9faff;color:var(--green);font-weight:650}
+.reader-actions a:hover{background:#fff;border-color:#aebce5}
+.reader-actions a.reader-primary,.commercial-card .read,.commercial-detail .save.on{
+  background:var(--green);border-color:var(--green);color:#fff
+}
+.reader-actions a.reader-primary:hover,.commercial-card .read:hover{background:#29429d;border-color:#29429d;color:#fff}
+.section-head:has(+.business-cards){margin-top:34px}
+.news .kind{color:#28684f}
+.commercial-card{background:linear-gradient(#f3f6ff,#fff 65%)}
+.commercial-card[data-category=market_shift]{background:linear-gradient(#eff7f4,#fff 65%)}
+.commercial-card[data-category=unmet_need]{background:linear-gradient(#f6f1fd,#fff 65%)}
+.commercial-card .kicker{color:#344fb0;font-size:12px;letter-spacing:.055em}
+.commercial-card[data-category=market_shift] .kicker{color:#356459}
+.commercial-card[data-category=unmet_need] .kicker{color:#674895}
+.commercial-card h3 a:hover{color:var(--green)}
+.commercial-detail,.commercial-card,.lead-list{--ink:#18223a;--muted:#526078;--line:#dfe5f1;--green:#344fb0;--tint:#edf1ff}
+.commercial-detail{margin:20px 0 58px}
+.commercial-hero{
+  background:linear-gradient(115deg,#edf3ff,#f4f2ff);
+  padding:clamp(23px,4.3vw,48px);margin:12px 0 20px;
+}
+.commercial-hero > p:first-child{
+  background:#e0e8fc;color:#344982;border-radius:999px;padding:4px 11px;font-size:12px;letter-spacing:.035em
+}
+.commercial-hero h1{font-size:clamp(29px,4.4vw,52px);margin:12px 0 13px}
+.commercial-layout{grid-template-columns:minmax(176px,210px) minmax(0,1fr);gap:18px}
+.commercial-index,.lead-index{
+  display:block;border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px
+}
+.commercial-index ul,.lead-index ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.commercial-index a,.lead-index a{
+  display:block;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;color:var(--ink)
+}
+.commercial-index a:hover,.commercial-index a[aria-current=location],.lead-index a:hover{
+  background:var(--tint);color:var(--green)
+}
+.commercial-index a[href="#commercial-evidence"],.lead-index a[href$="-evidence"]{color:var(--green);font-weight:680}
+.commercial-body{border:1px solid var(--line);border-radius:20px;padding:0 clamp(22px,4vw,52px);background:#fff}
+.commercial-body h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;font-weight:690}
+.commercial-body p{color:#3a4660;line-height:1.85}
+.commercial-money div,.commercial-rivals article{background:var(--soft);border-radius:14px}
+.commercial-money .base{background:#e5eeff;color:#243b85;border-color:#d4dffc}
+.commercial-glance{margin:23px 0 0;border-color:var(--line);border-radius:15px;background:#f5f7fd}
+.commercial-glance div{padding:12px 15px}
+.commercial-glance dt{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.commercial-glance dd{font-weight:600;font-size:14px}
+.commercial-detail .ref,.commercial-body .source a,.lead-evidence a,.lead-chapter .ref{color:var(--green)}
+.lead-hero{background:#f9f0e7;border-color:#eddfcf;text-align:left;padding:24px 30px;margin:22px 0 14px}
+.lead-hero h1{font-size:clamp(32px,4.5vw,50px);margin:7px 0 9px}
+.lead-hero .lead-date button{background:#795121;border-color:#795121}
+.lead-hero .lead-warning,.lead-list .lead-card .lead-warning{background:#fff8ee;color:#795121;border-color:#edddc7}
+.lead-list .lead-card{padding:clamp(18px,4vw,38px);box-shadow:0 5px 24px rgba(36,49,80,.035)}
+.lead-card h2{margin-bottom:16px}
+.lead-index{background:#f5f7fd}
+.lead-index ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lead-chapter{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.lead-chapter:last-child{padding-bottom:0;border:0}
+.lead-card .lead-chapter h3{
+  margin:0 0 9px;color:var(--ink);font-size:clamp(19px,2.6vw,24px);line-height:1.35;letter-spacing:-.018em
+}
+.lead-chapter p{margin:5px 0 0}
+.lead-chapter h4{margin:18px 0 8px;font-size:14px}
+.lead-evidence{display:grid;gap:8px;margin:12px 0;padding-left:24px}
+.lead-evidence a{text-decoration:underline;text-underline-offset:3px}
+.lead-evidence li:target{background:var(--tint);outline-color:#829be0}
+.commercial-audit,.commercial-lead-audit{background:#f5f7fd}
+.commercial-detail :focus-visible,.commercial-card :focus-visible,.lead-list :focus-visible{outline-color:#344fb0}
+.lead-market-evidence{overflow-x:auto}
+@media(max-width:820px){
+  .commercial-index ul,.lead-index ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}
+}
+@media(max-width:480px){
+  .edition-hero,.commercial-hero,.lead-hero{border-radius:20px}
+  .edition-hero{gap:19px;padding:30px 16px}
+  .commercial-hero{padding:19px 17px}
+  .lead-hero{padding:17px 18px}
+  .commercial-index ul,.lead-index ul{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+  .commercial-index a,.lead-index a{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.read,.save,.lead-card,nav a{transition:none}
+  .card:hover{transform:none}
+}
+@media(max-width:820px){
+  .wrap,body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 32px)}
+  .top,body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:62px;gap:10px}
+  .brand,body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:15px;white-space:nowrap;flex-shrink:0;gap:6px}
+  .mark{width:19px;height:19px}
+  nav,body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{overflow-x:auto;flex-wrap:nowrap;gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a,body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{padding:6px 9px;font-size:12px;white-space:nowrap}
+  .hero{padding:48px 0 30px}.hero h1{font-size:clamp(34px,9vw,52px)}
+  .cards,.news-grid{grid-template-columns:1fr}
+  .card,.card.lead,.lead-card{padding:22px}
+  .card.lead h3{font-size:26px}
+  .article h1{font-size:30px}.article .intro{font-size:17px}
+  .commercial-layout{display:flex;flex-direction:column;gap:12px}.commercial-layout>*{width:100%}
+  .commercial-index{position:static}.commercial-body{padding:0 20px}
+  .commercial-money{grid-template-columns:1fr}
+  .plan div{grid-template-columns:72px 1fr}
+  footer{margin-top:44px;flex-direction:column;gap:6px}
+}
 </style></head><body><div class="wrap">
 <header class="top"><a class="brand" href="/business-radar-reading/" aria-label="生意雷达首页"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><path d="M16 3v13l9-9M3 16h13v13" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>生意雷达</a><nav aria-label="主导航"><a href="/business-radar-reading/" class="">今日精选</a><a href="/business-radar-reading/insights/" class="active" aria-current=page>认知资讯</a><a href="/business-radar-reading/leads/" class="">线索</a><a href="/business-radar-reading/archive/" class="">往期</a></nav></header>
-<main><article class="article"><a class="back" href="/business-radar-reading/day/2026-10-27/">← 返回 2026-10-27 精选</a><div style="margin-top:24px"><div class="kicker"><span class="kind">主研究</span><span>原刊 2026-10-27 · 核查于 2026-10-27 · 数据期间见正文</span></div></div><h1>生豆降价之后，机构供豆的利润会留在哪里</h1><p class="intro">生豆指标价回落，不等于熟豆供应商利润一定变好。真实采购样本把设备与豆放在同一合同里，客户可能要整套供给；供应商还要承担库存、账期与配送。值得继续研究的是哪些客户允许独立换豆、哪种供给能留下贡献，而不是先开烘焙厂。</p><p class="small">统计期间与来源日期：ICO报告统计期间为2026年9月，发布未标日期；佳禾为2025年度报告，2026-04-25发布；深交所项目2024-11-15公示；启啡官网未标日期；本文核查日2026-10-27。</p><section><h2>研究问题与当前判断</h2><p>原料降价会怎样影响机构熟豆供给，什么证据才足以支持进入？</p><p>降价可能改善补货成本，也可能引起客户压价与旧库存损失。机构供豆值得继续研究，但谁能留住收益取决于合同、库存周转与实际交付；现有证据不足以判断哪一种进入方式更赚钱。</p></section><section><h2>原料回落之后，利润方向仍取决于合同</h2><p>ICO的9月指标价格与8月出口提供供给边际变化的线索，但国际综合指标不等于中国某规格熟豆的到货成本<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。推断有两条相反路径：低价补货可以改善新订单贡献；如果卖方持有高价库存，或客户要求同步降价，收益也可能被抵消。要判断哪条路径占主导，必须比较采购和销售怎样定价、何时补货，以及库存能多快转出去，不能直接写成批发利润变好或变差。</p></section><section><h2>机构采购的可能是一整套可运行的供给</h2><p>深交所的历史合同把设备租赁、咖啡豆和耗材一起采购<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。它说明至少有一个实际买方采用组合采购，却不证明办公室普遍如此，也不证明按月订阅。新进入者只带一袋更便宜的豆，未必满足这类买方的完整任务。下一轮应分别比较办公室、餐饮门店和小咖啡馆：谁能独立换豆，谁受设备或总部供给约束，采购何时到期；本次资料尚不能给出这些客户的占比。</p></section><section><h2>集团财报提醒：营业额、利润和现金不是一回事</h2><p>佳禾2025年集团营收22.56亿元、归母净利润3079.63万元，经营现金流净额却为负2637.74万元<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。这组数据用于提醒经营中还有回款、库存等需要继续调查的现金因素，不能据此把现金差异归因于咖啡，也不能将集团利润率当成熟豆批发参数。更不能用2026年9月的价格变化解释2025年的结果。</p></section><section><h2>进入研究应回到正常采购，不凭空加一层服务费</h2><p>启啡自述提供样品、灵活起订、稳定烘焙与账期<a class="ref" href="#source-4" aria-label="来源4">[4]</a>，这些可作为询价对照维度，不能证明销量或成本优势。可比较纯供豆、设备配套供豆、代烘或品牌供给，取得同规格的进货、包装、配送、必要服务和账期条件后再估贡献。真正要验证的是客户愿不愿把一部分正常采购转向新供应商，资料没有证明其会另付“换豆服务费”。技术可辅助研究与运营，但品控经验、合作供给和客户触达仍需建立。</p></section><details><summary>核对数据与口径 · 7项</summary><div class="fact-table"><table><thead><tr><th>事实 / 数值</th><th>期间与口径</th><th>证据边界</th></tr></thead><tbody><tr><td>ICO综合指标价格（I-CIP）月均价：262.18美分/磅 <a class="ref" href="#source-1" aria-label="来源1">[1]</a></td><td>2026年9月 · ICO综合指标，全球月度均价，实际</td><td>仅为ICO综合指标月度均价及环比，不能推出任何企业采购价、熟豆报价或代烘费。</td></tr><tr><td>全球生豆出口量：10940000.00袋 <a class="ref" href="#source-1" aria-label="来源1">[1]</a></td><td>2026年8月 · 全球生豆出口，实际，百万袋（60公斤/袋）口径</td><td>为出口贸易量而非消费量或可采购库存，不能推断特定买方可得量。</td></tr><tr><td>营业收入：225602.05万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团合并营业收入，未拆分咖啡业务收入，不能推出咖啡单品的采购成本或毛利。</td></tr><tr><td>归属于上市公司股东的净利润：3079.63万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团净利，不能推断咖啡业务或熟豆环节的利润率，也不能等同于经营现金流。</td></tr><tr><td>经营活动产生的现金流量净额：-2637.74万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团合并经营现金流且为负值，不能推出咖啡业务现金状况或买方付款条件。</td></tr><tr><td>咖啡机租赁服务项目成交含税价：216336.24元 <a class="ref" href="#source-3" aria-label="来源3">[3]</a></td><td>2024年11月公示的采购项目 · 深交所广场咖啡机租赁服务，单一采购项目，实际</td><td>为一个机构项目的设备租赁加耗材整体成交价，不能拆分出熟豆单价、代烘费或行业采购价格。</td></tr><tr><td>样品试用、灵活起订量、账期支持（B端服务，无量值）：文字说明 <a class="ref" href="#source-4" aria-label="来源4">[4]</a></td><td>官网披露时点，未标日期 · 启啡B端客户服务，企业自述</td><td>未披露具体起订量、账期天数与费用，不能把“灵活起订”当作已验证的低门槛。</td></tr></tbody></table></div></details><section class="limitation"><h2>最强反证与竞争解释</h2><p>最强反对理由是：现有供应商可能已把品质稳定、设备与服务打包得很好，价格回落的收益又被客户压价分走；若目标买方没有足够的切换理由，小起订也不足以带来可持续经营。合同样本与供应商方案只支持提出这个竞争解释，并未证明其在上海普遍成立<a class="ref" href="#source-3" aria-label="来源3">[3]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</p></section><details><summary>查看前次判断与本次回应</summary><section><p>先在国内一个城市用代烘加本地配送，向办公室、教堂、咖啡店等机构做5磅起订的按月熟豆订阅，保持同一付款任务验证单客履约成本。 → 仍未知。启啡自称提供样品试用、灵活起订与账期，但未披露起订量数值、账期天数或成交证据，不能证实或推翻“5磅起订按月订阅”的可履约性<a class="ref" href="#source-4" aria-label="来源4">[4]</a>；深交所合同为设备加豆打包，含税总价216,336.24元、18台机器与1728+72+72袋500g豆，豆价与租金不可拆分，无法据此验证按月订阅或单客履约成本<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</p><p>订阅计划、烘焙配方与配送流程可复用给同城机构客户，扩大靠机构数与代烘产能而非本人逐单定制；瓶颈是本地获客、烘焙排期与代烘最低起订。 → 仍未知。现有证据只显示单个机构以大包采购方式购入设备加熟豆，合同未披露豆价、月采购量或续约记录，不能据此判断机构数与复用机制能否扩大<a class="ref" href="#source-3" aria-label="来源3">[3]</a>；启啡自称自有SC工厂与布勒设备、支持OEM定制，属企业自述，无产能、起订量或客户合同证据，不能验证代烘产能与排期的复用性<a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</p><p>值得深挖的是“同一机构重复采购加可预测烘焙排期”这套机制，而不是某家标价。新进入者可先用代烘和本地小起订，验证机构是否愿意按月锁定与续订；Thoughtful 量不足时固定成本摊不开的复盘提示，先看单客履约成本再谈扩量。本人尚无机构客户与本地渠道，属待验证假设。 → 本次部分推进：机制值得继续验证，但“生豆上涨推高熟豆成本”不能当作事实前提，ICO 2026年9月综合指标价环比降8.7%，同时低认证库存与厄尔尼诺风险构成支撑，价格方向需双向看待<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。规模加工方佳禾2025年合并净利率1.53%、归母净利同比降63.31%，提示行业承压但不能拆到熟豆或代烘环节<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。单客履约成本、机构按月锁定意愿、代烘最小批量与账期现金流均无独立数据，原判断维持为待验证假设。</p></section></details><details><summary>继续跟踪哪些变化</summary><section><h2>什么会改变这个判断</h2><ul><li><b>国际价格与本地实际补货报价</b>：持续比较ICO指标与同规格供给报价；只有到货条件可比，才判断降价是否传导以及库存风险。国际指标本身不能替代企业采购价<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。</li><li><b>采购组合与切换限制</b>：后续买方合同若披露独立供豆、设备捆绑、期限和报价拆分，可判断哪类客户允许小范围替换供给；当前一份打包合同不足以外推<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</li><li><b>同一客户的贡献与现金占用</b>：以供应商条款为核查起点，取得实际报价、必要服务和账期后，才能算贡献；若贡献覆盖不了获客履约或现金占用不可承受，就停止该进入方案。当前官网只给服务宣称<a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</li></ul></section></details><p class="small">首次建立原料、买方采购与经营现金三层基准；结论是继续核对具体采购组合，尚不建议投入。 · 最近核查 2026-10-27</p><details><summary>展开事实导语</summary><p>ICO报告显示2026年9月综合指标价回落，8月生豆出口增加<a class="ref" href="#source-1" aria-label="来源1">[1]</a>；佳禾2025年集团财务显示营收、会计利润与经营现金存在明显区别<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；深交所2024年成交样本包含设备租赁、咖啡豆与耗材<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。这些期间与口径不能拼成同一期的利润因果证明。</p></details><section class=""><h2>钱怎样流动</h2><p>可能的付钱方是办公室、餐饮门店或咖啡馆，为可稳定使用的熟豆及必要配套向供给方付费。深交所样本中，买方以一份含税216,336.24元的合同同时采购18台咖啡机租赁、1728+72+72袋500g咖啡豆与糖包、搅拌棒<a class="ref" href="#source-3" aria-label="来源3">[3]</a>，豆价与设备租金不可拆分，不能据此推出豆价或代烘费。启啡自述提供样品、灵活起订与账期<a class="ref" href="#source-4" aria-label="来源4">[4]</a>，属企业说法，无量值、无成交证据。</p></section><section class="limitation"><h2>一个具体限制</h2><p>现有证据只有一份历史机构成交样本、一家供应商自述与集团财务基准；未取得具体目标客户的订单、同规格成本报价或复购数据。美国卖家挂牌订阅不能证明国内机构愿意接受相同采购方式。</p></section><div class="sourcebox"><h2>来源与事实依据</h2><p class="small">摘录匹配只表示文字与页面一致；经营数据仍须按来源性质理解。判断与推断见上文。</p><div class="source" id="source-1"><a href="http://www.ico.org/documents/cy2025-26/cmr-0926-e.pdf" target="_blank" rel="noopener noreferrer">[1] 国际咖啡组织2026年9月咖啡市场报告</a><p class="small">国际咖啡组织（ICO） · 来源未标日期 · 摘录与页面匹配</p><p>2026年9月综合指标价均值262.18美分/磅，环比8月下降8.7%；下跌归因于巴西收成带来的供应增加，低认证阿拉比卡库存与厄尔尼诺不确定性提供部分支撑；2026年8月全球生豆出口1094万袋，同比增15.6%。均为全球综合指标与出口口径，不等于企业采购价。</p><details><summary>查看原文摘录</summary><blockquote>The ICO Composite Indicator Price (I -CIP) averaged 262.18 US cents/lb in September 2026, down 8.7% from August 2026.</blockquote></details></div><div class="source" id="source-2"><a href="http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-4/2026-04-25/12197693.PDF" target="_blank" rel="noopener noreferrer">[2] 佳禾食品工业股份有限公司2025年年度报告摘要</a><p class="small">佳禾食品工业股份有限公司（上交所605300） · 2026-04-25 · 摘录与页面匹配</p><p>佳禾2025年营业收入22.56亿元、同比降2.36%，归母净利润0.31亿元、同比降63.31%，整体净利率1.53%；经营现金流净额-2637.74万元。均为集团合并口径，未拆分咖啡或熟豆环节。</p><details><summary>查看原文摘录</summary><blockquote>公司营业收入 22.56 亿元，同比下降 2.36%；归属于上市公司股东的净利润 0.31 亿元，同比下降 63.31%；归属于上市公司股东的净资产 28.68 亿元，同比增长 33.07%；整体净利 率 1.53%，同比下降了 2.19 个百分点。</blockquote></details></div><div class="source" id="source-3"><a href="http://ebs.szse.cn/cmschengjiaogg/e490683a8d1b4ed887d50e3e571c7ea4.html" target="_blank" rel="noopener noreferrer">[3] 2024年深交所广场咖啡机租赁服务采购成交结果公示</a><p class="small">深圳证券交易所营运服务与物业管理有限公司 · 2024-11-15 · 摘录与页面匹配</p><p>深交所广场咖啡机租赁服务项目成交含税价216,336.24元、不含税191,448.00元；合同明细含全自动咖啡机租赁18台/年，咖啡豆1为1728袋（500g/袋），咖啡豆2和咖啡豆3各72袋，糖包和搅拌棒各108袋。整体打包价格不可拆出豆价或代烘费。</p><details><summary>查看原文摘录</summary><blockquote>成交价格 (含税)：￥216,336.24元</blockquote></details></div><div class="source" id="source-4"><a href="https://chiefcoffee.com.cn/" target="_blank" rel="noopener noreferrer">[4] CHIEF启啡精品咖啡熟豆B2B供应链官网</a><p class="small">广州启啡供应链管理有限公司 · 来源未标日期 · 摘录与页面匹配</p><p>启啡自称B2B精品熟豆供应链，拥有自有SC认证烘焙工厂和布勒烘焙设备，提供样品试用、灵活起订量、账期支持、OEM贴牌定制。属企业自述，未披露起订量数值、账期天数与成交数据。</p><details><summary>查看原文摘录</summary><blockquote>样品试用、灵活起订量、稳定烘焙曲线、账期支持，降低采购决策成本</blockquote></details></div></div><div class="article-actions"><a class="back" href="/business-radar-reading/day/2026-10-27/">← 返回2026-10-27 精选</a></div></article></main><footer><span>少量精选，留一点时间给自己的判断。</span></footer></div></body></html>
+<main><article class="article"><a class="back" href="/business-radar-reading/day/2026-10-27/">← 返回 2026-10-27 精选</a><div style="margin-top:24px"><div class="kicker"><span class="kind">主研究</span><span>原刊 2026-10-27 · 核查于 2026-10-27 · 数据期间见正文</span></div></div><h1>生豆降价之后，机构供豆的利润会留在哪里</h1><p class="intro">生豆指标价回落，不等于熟豆供应商利润一定变好。真实采购样本把设备与豆放在同一合同里，客户可能要整套供给；供应商还要承担库存、账期与配送。值得继续研究的是哪些客户允许独立换豆、哪种供给能留下贡献，而不是先开烘焙厂。</p><p class="small">统计期间与来源日期：ICO报告统计期间为2026年9月，发布未标日期；佳禾为2025年度报告，2026-04-25发布；深交所项目2024-11-15公示；启啡官网未标日期；本文核查日2026-10-27。</p><section><h2>研究问题与当前判断</h2><p>原料降价会怎样影响机构熟豆供给，什么证据才足以支持进入？</p><p>降价可能改善补货成本，也可能引起客户压价与旧库存损失。机构供豆值得继续研究，但谁能留住收益取决于合同、库存周转与实际交付；现有证据不足以判断哪一种进入方式更赚钱。</p></section><section><h2>原料回落之后，利润方向仍取决于合同</h2><p>ICO的9月指标价格与8月出口提供供给边际变化的线索，但国际综合指标不等于中国某规格熟豆的到货成本<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。推断有两条相反路径：低价补货可以改善新订单贡献；如果卖方持有高价库存，或客户要求同步降价，收益也可能被抵消。要判断哪条路径占主导，必须比较采购和销售怎样定价、何时补货，以及库存能多快转出去，不能直接写成批发利润变好或变差。</p></section><section><h2>机构采购的可能是一整套可运行的供给</h2><p>深交所的历史合同把设备租赁、咖啡豆和耗材一起采购<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。它说明至少有一个实际买方采用组合采购，却不证明办公室普遍如此，也不证明按月订阅。新进入者只带一袋更便宜的豆，未必满足这类买方的完整任务。下一轮应分别比较办公室、餐饮门店和小咖啡馆：谁能独立换豆，谁受设备或总部供给约束，采购何时到期；本次资料尚不能给出这些客户的占比。</p></section><section><h2>集团财报提醒：营业额、利润和现金不是一回事</h2><p>佳禾2025年集团营收22.56亿元、归母净利润3079.63万元，经营现金流净额却为负2637.74万元<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。这组数据用于提醒经营中还有回款、库存等需要继续调查的现金因素，不能据此把现金差异归因于咖啡，也不能将集团利润率当成熟豆批发参数。更不能用2026年9月的价格变化解释2025年的结果。</p></section><section><h2>进入研究应回到正常采购，不凭空加一层服务费</h2><p>启啡自述提供样品、灵活起订、稳定烘焙与账期<a class="ref" href="#source-4" aria-label="来源4">[4]</a>，这些可作为询价对照维度，不能证明销量或成本优势。可比较纯供豆、设备配套供豆、代烘或品牌供给，取得同规格的进货、包装、配送、必要服务和账期条件后再估贡献。真正要验证的是客户愿不愿把一部分正常采购转向新供应商，资料没有证明其会另付“换豆服务费”。技术可辅助研究与运营，但品控经验、合作供给和客户触达仍需建立。</p></section><details><summary>核对数据与口径 · 7项</summary><div class="fact-table"><table><thead><tr><th>事实 / 数值</th><th>期间与口径</th><th>证据边界</th></tr></thead><tbody><tr><td>ICO综合指标价格（I-CIP）月均价：262.18美分/磅 <a class="ref" href="#source-1" aria-label="来源1">[1]</a></td><td>2026年9月 · ICO综合指标，全球月度均价，实际</td><td>仅为ICO综合指标月度均价及环比，不能推出任何企业采购价、熟豆报价或代烘费。</td></tr><tr><td>全球生豆出口量：10940000.00袋 <a class="ref" href="#source-1" aria-label="来源1">[1]</a></td><td>2026年8月 · 全球生豆出口，实际，百万袋（60公斤/袋）口径</td><td>为出口贸易量而非消费量或可采购库存，不能推断特定买方可得量。</td></tr><tr><td>营业收入：225602.05万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团合并营业收入，未拆分咖啡业务收入，不能推出咖啡单品的采购成本或毛利。</td></tr><tr><td>归属于上市公司股东的净利润：3079.63万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团净利，不能推断咖啡业务或熟豆环节的利润率，也不能等同于经营现金流。</td></tr><tr><td>经营活动产生的现金流量净额：-2637.74万元 <a class="ref" href="#source-2" aria-label="来源2">[2]</a></td><td>2025年度 · 佳禾食品合并口径，实际</td><td>为集团合并经营现金流且为负值，不能推出咖啡业务现金状况或买方付款条件。</td></tr><tr><td>咖啡机租赁服务项目成交含税价：216336.24元 <a class="ref" href="#source-3" aria-label="来源3">[3]</a></td><td>2024年11月公示的采购项目 · 深交所广场咖啡机租赁服务，单一采购项目，实际</td><td>为一个机构项目的设备租赁加耗材整体成交价，不能拆分出熟豆单价、代烘费或行业采购价格。</td></tr><tr><td>样品试用、灵活起订量、账期支持（B端服务，无量值）：文字说明 <a class="ref" href="#source-4" aria-label="来源4">[4]</a></td><td>官网披露时点，未标日期 · 启啡B端客户服务，企业自述</td><td>未披露具体起订量、账期天数与费用，不能把“灵活起订”当作已验证的低门槛。</td></tr></tbody></table></div></details><section class="limitation"><h2>最强反证与竞争解释</h2><p>最强反对理由是：现有供应商可能已把品质稳定、设备与服务打包得很好，价格回落的收益又被客户压价分走；若目标买方没有足够的切换理由，小起订也不足以带来可持续经营。合同样本与供应商方案只支持提出这个竞争解释，并未证明其在上海普遍成立<a class="ref" href="#source-3" aria-label="来源3">[3]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</p></section><details><summary>查看前次判断与本次回应</summary><section><p>先在国内一个城市用代烘加本地配送，向办公室、教堂、咖啡店等机构做5磅起订的按月熟豆订阅，保持同一付款任务验证单客履约成本。 → 仍未知。启啡自称提供样品试用、灵活起订与账期，但未披露起订量数值、账期天数或成交证据，不能证实或推翻“5磅起订按月订阅”的可履约性<a class="ref" href="#source-4" aria-label="来源4">[4]</a>；深交所合同为设备加豆打包，含税总价216,336.24元、18台机器与1728+72+72袋500g豆，豆价与租金不可拆分，无法据此验证按月订阅或单客履约成本<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</p><p>订阅计划、烘焙配方与配送流程可复用给同城机构客户，扩大靠机构数与代烘产能而非本人逐单定制；瓶颈是本地获客、烘焙排期与代烘最低起订。 → 仍未知。现有证据只显示单个机构以大包采购方式购入设备加熟豆，合同未披露豆价、月采购量或续约记录，不能据此判断机构数与复用机制能否扩大<a class="ref" href="#source-3" aria-label="来源3">[3]</a>；启啡自称自有SC工厂与布勒设备、支持OEM定制，属企业自述，无产能、起订量或客户合同证据，不能验证代烘产能与排期的复用性<a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</p><p>值得深挖的是“同一机构重复采购加可预测烘焙排期”这套机制，而不是某家标价。新进入者可先用代烘和本地小起订，验证机构是否愿意按月锁定与续订；Thoughtful 量不足时固定成本摊不开的复盘提示，先看单客履约成本再谈扩量。本人尚无机构客户与本地渠道，属待验证假设。 → 本次部分推进：机制值得继续验证，但“生豆上涨推高熟豆成本”不能当作事实前提，ICO 2026年9月综合指标价环比降8.7%，同时低认证库存与厄尔尼诺风险构成支撑，价格方向需双向看待<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。规模加工方佳禾2025年合并净利率1.53%、归母净利同比降63.31%，提示行业承压但不能拆到熟豆或代烘环节<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。单客履约成本、机构按月锁定意愿、代烘最小批量与账期现金流均无独立数据，原判断维持为待验证假设。</p></section></details><details><summary>继续跟踪哪些变化</summary><section><h2>什么会改变这个判断</h2><ul><li><b>国际价格与本地实际补货报价</b>：持续比较ICO指标与同规格供给报价；只有到货条件可比，才判断降价是否传导以及库存风险。国际指标本身不能替代企业采购价<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。</li><li><b>采购组合与切换限制</b>：后续买方合同若披露独立供豆、设备捆绑、期限和报价拆分，可判断哪类客户允许小范围替换供给；当前一份打包合同不足以外推<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</li><li><b>同一客户的贡献与现金占用</b>：以供应商条款为核查起点，取得实际报价、必要服务和账期后，才能算贡献；若贡献覆盖不了获客履约或现金占用不可承受，就停止该进入方案。当前官网只给服务宣称<a class="ref" href="#source-4" aria-label="来源4">[4]</a>。</li></ul></section></details><p class="small">首次建立原料、买方采购与经营现金三层基准；结论是继续核对具体采购组合，尚不建议投入。 · 最近核查 2026-10-27</p><details><summary>展开事实导语</summary><p>ICO报告显示2026年9月综合指标价回落，8月生豆出口增加<a class="ref" href="#source-1" aria-label="来源1">[1]</a>；佳禾2025年集团财务显示营收、会计利润与经营现金存在明显区别<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；深交所2024年成交样本包含设备租赁、咖啡豆与耗材<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。这些期间与口径不能拼成同一期的利润因果证明。</p></details><section class=""><h2>钱怎样流动</h2><p>可能的付钱方是办公室、餐饮门店或咖啡馆，为可稳定使用的熟豆及必要配套向供给方付费。深交所样本中，买方以一份含税216,336.24元的合同同时采购18台咖啡机租赁、1728+72+72袋500g咖啡豆与糖包、搅拌棒<a class="ref" href="#source-3" aria-label="来源3">[3]</a>，豆价与设备租金不可拆分，不能据此推出豆价或代烘费。启啡自述提供样品、灵活起订与账期<a class="ref" href="#source-4" aria-label="来源4">[4]</a>，属企业说法，无量值、无成交证据。</p></section><section class="limitation"><h2>一个具体限制</h2><p>现有证据只有一份历史机构成交样本、一家供应商自述与集团财务基准；未取得具体目标客户的订单、同规格成本报价或复购数据。美国卖家挂牌订阅不能证明国内机构愿意接受相同采购方式。</p></section><div class="sourcebox"><h2>来源与事实依据</h2><p class="small">摘录匹配只表示文字与页面一致；经营数据仍须按来源性质理解。判断与推断见上文。</p><div class="source" id="source-1"><a href="http://www.ico.org/documents/cy2025-26/cmr-0926-e.pdf" target="_blank" rel="noopener noreferrer">[1] 国际咖啡组织2026年9月咖啡市场报告</a><p class="small">国际咖啡组织（ICO） · 来源未标日期 · 摘录与页面匹配</p><p>2026年9月综合指标价均值262.18美分/磅，环比8月下降8.7%；下跌归因于巴西收成带来的供应增加，低认证阿拉比卡库存与厄尔尼诺不确定性提供部分支撑；2026年8月全球生豆出口1094万袋，同比增15.6%。均为全球综合指标与出口口径，不等于企业采购价。</p><details><summary>查看原文摘录</summary><blockquote>The ICO Composite Indicator Price (I -CIP) averaged 262.18 US cents/lb in September 2026, down 8.7% from August 2026.</blockquote></details></div><div class="source" id="source-2"><a href="http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-4/2026-04-25/12197693.PDF" target="_blank" rel="noopener noreferrer">[2] 佳禾食品工业股份有限公司2025年年度报告摘要</a><p class="small">佳禾食品工业股份有限公司（上交所605300） · 2026-04-25 · 摘录与页面匹配</p><p>佳禾2025年营业收入22.56亿元、同比降2.36%，归母净利润0.31亿元、同比降63.31%，整体净利率1.53%；经营现金流净额-2637.74万元。均为集团合并口径，未拆分咖啡或熟豆环节。</p><details><summary>查看原文摘录</summary><blockquote>公司营业收入 22.56 亿元，同比下降 2.36%；归属于上市公司股东的净利润 0.31 亿元，同比下降 63.31%；归属于上市公司股东的净资产 28.68 亿元，同比增长 33.07%；整体净利 率 1.53%，同比下降了 2.19 个百分点。</blockquote></details></div><div class="source" id="source-3"><a href="http://ebs.szse.cn/cmschengjiaogg/e490683a8d1b4ed887d50e3e571c7ea4.html" target="_blank" rel="noopener noreferrer">[3] 2024年深交所广场咖啡机租赁服务采购成交结果公示</a><p class="small">深圳证券交易所营运服务与物业管理有限公司 · 2024-11-15 · 摘录与页面匹配</p><p>深交所广场咖啡机租赁服务项目成交含税价216,336.24元、不含税191,448.00元；合同明细含全自动咖啡机租赁18台/年，咖啡豆1为1728袋（500g/袋），咖啡豆2和咖啡豆3各72袋，糖包和搅拌棒各108袋。整体打包价格不可拆出豆价或代烘费。</p><details><summary>查看原文摘录</summary><blockquote>成交价格 (含税)：￥216,336.24元</blockquote></details></div><div class="source" id="source-4"><a href="https://chiefcoffee.com.cn/" target="_blank" rel="noopener noreferrer">[4] CHIEF启啡精品咖啡熟豆B2B供应链官网</a><p class="small">广州启啡供应链管理有限公司 · 来源未标日期 · 摘录与页面匹配</p><p>启啡自称B2B精品熟豆供应链，拥有自有SC认证烘焙工厂和布勒烘焙设备，提供样品试用、灵活起订量、账期支持、OEM贴牌定制。属企业自述，未披露起订量数值、账期天数与成交数据。</p><details><summary>查看原文摘录</summary><blockquote>样品试用、灵活起订量、稳定烘焙曲线、账期支持，降低采购决策成本</blockquote></details></div></div><div class="article-actions"><a class="back" href="/business-radar-reading/day/2026-10-27/">← 返回 2026-10-27 精选</a></div></article></main><footer><span>少量精选，留一点时间给自己的判断。</span></footer></div></body></html>

@@ -15,6 +15,417 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-
 .plan{display:grid;gap:9px;margin:0 0 20px;font-size:14px;line-height:1.75}.plan div{display:grid;grid-template-columns:64px 1fr;gap:9px}.plan b{font-weight:500;color:var(--muted)}.readiness{display:inline-block;background:#e5ecdf;color:var(--green);padding:2px 9px;border-radius:4px;font-size:12px}.feedback{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.feedback summary{font-size:12px}.reader-form{display:grid;gap:10px;margin:16px 0}.reader-form label{display:grid;gap:5px;font-size:13px;color:var(--muted)}.reader-form input:not([type=checkbox]),.reader-form select,.reader-form textarea{width:100%;padding:10px;border:1px solid var(--line);background:#fffefa;border-radius:6px;font-size:14px;line-height:1.7;font-family:inherit;color:var(--ink)}.reader-form textarea{min-height:78px;font-family:inherit}.reader-form button{justify-self:start;border:1px solid var(--line);border-radius:6px;background:var(--green);color:white;padding:7px 18px;font-size:13px}.reader-form .check{display:flex;align-items:center;gap:8px}.profile-list{padding-left:22px;font-size:15px}.profile-list li{margin:8px 0}.feedback-state{color:var(--green);font-size:12px;margin-top:10px}.profile-note{margin:20px 0;padding:16px 20px;border-left:3px solid #a6b49c;background:var(--tint);font-size:14px}.profile-actions{display:flex;gap:12px;align-items:center}.profile-actions button{font-size:12px;border:1px solid var(--line);padding:3px 12px;background:transparent;border-radius:5px;color:var(--muted)}
 
 .lead-hero{padding:42px 0 18px}.lead-hero h1{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:34px;line-height:1.45;margin:10px 0 12px}.lead-warning{display:inline-block;background:#f3e6d6;color:#7a4b1e;border:1px solid #dfc7a8;border-radius:999px;padding:4px 13px;font-size:13px;font-weight:650;letter-spacing:.4px}.lead-date{display:flex;align-items:end;gap:10px;margin:18px 0}.lead-date label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.lead-date input{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fffefa;font:inherit}.lead-date button{border:1px solid var(--green);border-radius:6px;background:var(--green);color:#fff;padding:8px 18px;font-size:13px}.lead-list{display:grid;gap:24px;margin:22px 0 40px}.lead-card{background:#fffefa;border:1px solid var(--line);border-left:5px solid #b98a54;border-radius:12px;padding:28px}.lead-card h2{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:25px;line-height:1.5;margin:12px 0}.lead-card h3{font-size:14px;color:var(--green);margin:24px 0 10px;letter-spacing:.4px}.lead-card p{font-size:14px;line-height:1.85;color:#405044}.lead-card blockquote{margin:8px 0;background:#f2f1e9;padding:12px 16px;border-left:3px solid #c9b79e;font-size:14px}.lead-evidence{padding-left:22px}.lead-evidence li{margin:10px 0}.lead-evidence li:target{background:#f6efe2;outline:2px solid #b98a54;outline-offset:6px}.lead-dims table{border-collapse:collapse;width:100%;font-size:13px}.lead-dims th,.lead-dims td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.lead-dims th{width:74px;color:var(--muted);font-weight:500}.status-pass{color:#2f6b45;font-weight:650}.status-unknown{color:#8a5a26;font-weight:650}.status-fail{color:#9a3737;font-weight:650}.lead-actions{padding-left:22px}.lead-actions li{margin:12px 0}.lead-actions p{margin:5px 0}
+
+@font-face{font-family:Inter;src:url('/business-radar-reading/assets/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+.commercial-detail{overflow-wrap:anywhere}
+.commercial-body,.commercial-index{background:#fff;border:1px solid var(--line)}
+.commercial-layout{display:grid;align-items:start}
+.commercial-body{grid-row:1;min-width:0}
+.commercial-index{grid-row:1;position:sticky}
+.commercial-index summary,.commercial-audit summary,.commercial-lead-audit summary{cursor:pointer}
+.commercial-body>section{margin:0;border-bottom:1px solid var(--line)}
+.commercial-body h2,.commercial-body h3{font-family:inherit;margin:0 0 10px;color:var(--ink)}
+.commercial-body h3{font-size:16px}
+.commercial-body p{white-space:pre-line}
+.commercial-body ol,.commercial-body ul{padding-left:1.4em}
+.commercial-money,.commercial-rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.commercial-rivals{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.commercial-money div,.commercial-rivals article{border:1px solid var(--line);min-width:0;margin:0}
+.commercial-money strong{display:block;font-variant-numeric:tabular-nums}
+.commercial-steps dl{margin:4px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.commercial-steps dd{margin:0}.commercial-steps dt{color:var(--muted)}
+.commercial-detail .ref,.commercial-body .source a,.commercial-rivals a{text-decoration:underline}
+.commercial-detail :focus-visible,.commercial-card :focus-visible,.lead-list :focus-visible{
+  outline:2px solid #245ac2;outline-offset:4px
+}
+.commercial-detail .save,.commercial-card .save,.commercial-detail .back,.commercial-card .read{
+  display:inline-block;padding:6px 15px;border:1px solid #cfcfcf;border-radius:999px;background:#fff;color:#171717
+}
+.commercial-card .read,.commercial-detail .save.on{background:#fff;color:#2456b3;border-color:#dce4f3}
+.commercial-detail .back:hover,.commercial-detail .save:hover,.commercial-card .save:hover{border-color:#98a6bf}
+.commercial-card h3,.lead-list .lead-card h2{font-family:inherit;color:var(--ink)}
+
+body:has(.edition-hero,.commercial-detail,.lead-hero) {
+  --paper:#f5f6f8;--ink:#17191f;--muted:#5c6472;--line:#e1e4ea;--green:#2456b3;--tint:#edf2fb;
+  font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;
+}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:min(1224px,calc(100% - 72px))}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:77px;border-bottom-color:var(--line)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:20px;letter-spacing:.06em}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:6px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{border-radius:999px;padding:7px 15px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a:hover{background:#eaedf2;color:var(--ink)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active{background:#eaedf2;color:var(--ink)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active:after{display:none}
+.edition-hero,.commercial-hero,.lead-hero {
+  color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:clamp(27px,5vw,62px);
+}
+.edition-hero{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:23px;margin:30px 0 18px;
+  padding-block:clamp(37px,6vw,76px);
+}
+.edition-hero .reader-actions{justify-content:center}
+.edition-hero h1,.commercial-hero h1,.lead-hero h1{
+  font-family:inherit;font-size:clamp(32px,5.3vw,66px);line-height:1.13;letter-spacing:-.033em;
+  margin:12px 0 17px;font-weight:720;color:var(--ink);max-width:16em;text-wrap:balance;
+}
+.edition-hero p,.commercial-hero p,.lead-hero p{color:var(--muted);max-width:38em}
+.edition-hero h1,.edition-hero p{margin-inline:auto}
+.edition-hero .eyebrow,.commercial-hero .small{color:var(--muted);letter-spacing:.04em;font-weight:620}
+.edition-hero .datebox{
+  display:flex;align-items:baseline;justify-content:center;gap:7px;
+  min-width:0;padding:0;border:0;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.edition-hero .datebox b{font:650 15px/1.25 Inter,system-ui,sans-serif;color:var(--ink)}
+.reader-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.reader-actions a{
+  display:inline-flex;align-items:center;min-height:44px;padding:7px 18px;border-radius:999px;
+  border:1px solid #dce4f3;background:#fff;color:#2456b3;font-weight:620;font-size:14px;
+  transition:background-color .18s,border-color .18s;
+}
+.reader-actions a:hover{background:#eff4fd;border-color:#d0ddef}
+.reader-actions a:focus-visible,.commercial-hero .reader-actions a:focus-visible{outline-color:#245ac2}
+.reader-actions a.reader-primary{background:#245ac2;border-color:#245ac2;color:#fff}
+.reader-actions a.reader-primary:hover{background:#1c4ba5;border-color:#1c4ba5}
+.commercial-detail,.commercial-card,.lead-list{--ink:#17191f;--muted:#5c6472;--line:#e1e4ea;--green:#2456b3;--tint:#edf2fb}
+.commercial-detail{margin:25px 0 70px}
+.commercial-detail .back{padding:5px 12px;background:#fff;border-color:var(--line);color:var(--muted)}
+.commercial-hero{margin:16px 0 22px}
+.commercial-hero > p:first-child{display:inline-flex;background:#f1f3f6;border-radius:999px;padding:3px 12px}
+.commercial-hero h1{max-width:16em;font-size:clamp(30px,4.7vw,58px);margin-top:13px}
+.commercial-hero p:not(.small){max-width:40em;font-size:clamp(15px,1.5vw,18px)}
+.commercial-glance{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));background:#fff;
+  border:1px solid var(--line);border-radius:17px;overflow:hidden;margin-bottom:30px;
+}
+.commercial-glance div{padding:14px 22px;min-width:0}
+.commercial-glance div+div{border-left:1px solid var(--line)}
+.commercial-glance dt{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.04em}
+.commercial-glance dd{margin:2px 0 0;font-size:15px;font-weight:625;line-height:1.6}
+.commercial-layout{grid-template-columns:minmax(178px,215px) minmax(0,1fr);gap:28px}
+.commercial-index{grid-column:1;padding:16px;border-radius:17px;top:20px}
+.commercial-index summary{padding:5px 8px;margin:0 0 4px}
+.commercial-index ul{list-style:none;margin:3px 0 0;padding:0}
+.commercial-index a{display:block;border-radius:8px;color:var(--muted);padding:5px 9px;font-size:14px;line-height:1.55}
+.commercial-index a:hover,.commercial-index a:focus-visible,.commercial-index a[aria-current=location]{
+  background:var(--tint);color:var(--green);
+}
+.commercial-index a[aria-current=location]{font-weight:680}
+.commercial-body{grid-column:2;padding:0 clamp(22px,4.2vw,62px);border-radius:22px}
+.commercial-body>section{padding:34px 0;scroll-margin-top:18px}
+.commercial-body>section:last-of-type{border-bottom:0}
+.commercial-body h2{font-size:clamp(23px,2.8vw,30px);line-height:1.25;letter-spacing:-.02em;margin-bottom:20px}
+.commercial-body h3{margin-top:16px}
+.commercial-body p{color:#414755;line-height:1.9;margin:8px 0 12px}
+.commercial-body p b,.commercial-steps li>b{color:var(--ink)}
+.commercial-money,.commercial-rivals{gap:12px;margin:10px 0 18px}
+.commercial-money div,.commercial-rivals article{border-radius:14px;background:#f8f9fb;padding:15px}
+.commercial-money .base{background:var(--tint);border-color:#d7e2f8}
+.commercial-money .base strong{color:var(--green)}
+.commercial-money strong{font-size:clamp(20px,2vw,28px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.commercial-body .commercial-steps{padding-left:1.7em}
+.commercial-steps>li{margin:14px 0;border:1px solid var(--line);border-radius:13px;background:#f8f9fb;padding:12px 15px}
+.commercial-steps>li::marker{color:var(--muted);font-weight:730}
+.commercial-steps dl{margin-top:7px}
+.commercial-sources .source{
+  margin:12px 0;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;scroll-margin-top:20px;
+}
+.commercial-sources .source:target{border-color:#809fd8;box-shadow:0 0 0 3px #e6eefc}
+.commercial-sources .source>a{color:var(--green);font-weight:680;text-decoration-thickness:1px;text-underline-offset:3px}
+.commercial-sources blockquote,.lead-list .lead-card blockquote{
+  background:#f0f2f6;border-left:2px solid #ccd5e5;color:#414755;padding:11px 14px;margin:8px 0 12px;border-radius:0 8px 8px 0
+}
+.commercial-audit,.commercial-lead-audit{
+  background:#f8f9fb;border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin-top:15px;
+}
+.commercial-audit summary,.commercial-lead-audit summary{color:var(--ink);font-weight:660;min-height:30px}
+.commercial-detail .article-actions{margin:12px 0 22px}
+.section-head:has(+.business-cards){margin-top:32px}
+.section-head:has(+.business-cards) h2{font-size:25px;letter-spacing:-.02em;color:var(--ink)}
+.edition-hero ~ .business-cards:has(>.commercial-card){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;
+}
+.edition-hero ~ .business-cards:has(>.commercial-card)>.card{grid-column:auto}
+.commercial-card,.lead-list .lead-card{
+  border:1px solid var(--line);border-radius:20px;background:#fff;overflow-wrap:anywhere;
+}
+.commercial-card .kicker{color:var(--muted);font-weight:670}
+.commercial-card h3{line-height:1.35;letter-spacing:-.018em}
+.commercial-card .read:hover{background:#eff4fd;border-color:#d0ddef}
+.commercial-card .commercial-card-profit{font-weight:670;color:var(--ink)}
+.lead-hero{margin:30px 0 24px}
+.lead-hero h1{font-size:clamp(35px,5.1vw,58px)}
+.lead-hero p{font-size:16px}
+.lead-hero .lead-warning{background:#f8f4ec;color:#725220;border-color:#e9dfce;font-size:13px}
+.lead-hero .lead-date{margin:16px 0 0}
+.lead-hero .lead-date label,.lead-hero .lead-date summary{color:var(--muted)}
+.lead-hero .lead-date button{background:#245ac2;border-color:#245ac2;border-radius:999px;color:#fff;font-weight:680}
+.lead-hero .lead-date input{color:var(--ink);background:#fff;border-color:var(--line)}
+.lead-list{gap:18px}
+.lead-list .lead-card{padding:clamp(17px,4vw,30px);border-left:1px solid var(--line)}
+.lead-list .lead-card h2{font-size:clamp(22px,3.2vw,30px);line-height:1.33;letter-spacing:-.018em}
+.lead-list .lead-card p{font-size:15px;color:#414755}
+.lead-list .lead-card .lead-warning{margin:0;color:#734417;background:#fcf2e2;border-color:#efdfc5;font-size:12px}
+.lead-list .lead-dims{overflow-x:auto}
+.lead-list .lead-dims table{min-width:410px}
+@media(max-width:760px){
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 30px)}
+  .edition-hero,.commercial-hero,.lead-hero{border-radius:20px}
+  .edition-hero h1,.commercial-hero h1,.commercial-hero p:not(.small){max-width:100%}
+  .edition-hero{gap:18px}
+  .commercial-glance{grid-template-columns:1fr;margin-bottom:17px}
+  .commercial-glance div{padding:11px 16px}
+  .commercial-glance div+div{border-left:0;border-top:1px solid var(--line)}
+  .commercial-layout{display:flex;flex-direction:column;gap:12px}
+  .commercial-layout>*{width:100%}
+  .commercial-index{position:static;order:-1;padding:10px 13px}
+  .commercial-body{border-radius:17px}
+  .commercial-body>section{padding:26px 0}
+  .commercial-money,.commercial-rivals{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 24px)}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:auto;min-height:70px;padding:8px 0;flex-wrap:wrap}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:0;flex-wrap:wrap}
+  body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{padding:4px 8px;font-size:12px}
+  .edition-hero,.lead-hero{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reader-actions a{transition:none}}
+
+@font-face{font-family:InterBrand;src:url('/business-radar-reading/assets/inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --paper:#f5f6fa;--ink:#18223a;--muted:#526078;--line:#dfe5f1;--soft:#edf1fb;--green:#344fb0;--tint:#eaf0ff;
+  --radius:18px;--radius-sm:12px;--shadow:0 1px 2px rgba(24,34,58,.04),0 12px 30px rgba(42,60,111,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 InterBrand,Inter,-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0a0a0b;outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,calc(100% - 64px));margin:0 auto}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:17px;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.mark{width:22px;height:22px;color:#0a0a0b}
+nav{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:520}
+nav a{color:var(--muted);padding:7px 13px;border-radius:999px;transition:background .16s,color .16s}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.active{background:var(--soft);color:var(--ink);font-weight:620}
+nav a.active:after{display:none}
+.hero{padding:76px 0 46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;border:0}
+.eyebrow{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',-apple-system,sans-serif;font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.hero h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.045em;font-weight:700;margin:0;max-width:16em;text-wrap:balance;color:var(--ink)}
+.hero p{color:var(--muted);font-size:17px;margin:0;max-width:38em}
+.datebox{border:0;padding:0;min-width:0;display:flex;align-items:baseline;gap:8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.datebox b{font:600 15px/1.3 InterBrand,Inter,sans-serif;color:var(--ink)}
+.section-head{margin:34px 0 16px;display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin:0;color:var(--muted)}
+.section-head span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;position:relative;transition:border-color .18s,box-shadow .18s,transform .18s}
+.card:hover{border-color:#d9d9de;box-shadow:var(--shadow);transform:translateY(-2px)}
+.card.lead{grid-column:1/-1;background:var(--soft);border-color:transparent;padding:34px}
+.kicker{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:520}
+.kind{font-weight:650;color:var(--ink);letter-spacing:.02em}
+.card h3{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:22px;line-height:1.32;letter-spacing:-.025em;margin:14px 0 12px;font-weight:650}
+.card.lead h3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.035em;max-width:18em}
+.card p{margin:0 0 20px;line-height:1.75;font-size:15px;color:#52525b}
+.card .bottom{border-top:1px solid var(--line);padding-top:16px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px}
+.read{display:inline-flex;align-items:center;gap:6px;background:#0a0a0b;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;transition:opacity .16s;text-decoration:none}
+.read:hover{opacity:.85;text-decoration:none}
+.save{border:1px solid var(--line);background:#fff;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12px}
+.save:hover{color:var(--ink);border-color:#d4d4d8}
+.save.on{background:var(--soft);color:var(--ink)}
+.news-grid{grid-template-columns:1fr 1fr;gap:0 40px}
+.news{border-top:1px solid var(--line);padding:24px 0}
+.news h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;font-weight:620;margin:8px 0}
+.news p{color:#52525b;font-size:14px;line-height:1.75}
+.notice,.empty{border:1px solid var(--line);border-radius:var(--radius);padding:26px;color:var(--muted);background:#fff}
+.notice{background:var(--soft);border-color:transparent;padding:12px 18px;font-size:13px}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:6px;letter-spacing:-.02em}
+.more{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:13px;color:var(--muted)}
+.archive{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:14px}
+.archive a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+footer a:hover{color:var(--ink);text-decoration:underline}
+.article{max-width:760px;margin:44px auto 20px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--muted);background:#fff}
+.back:hover{color:var(--ink);border-color:#d4d4d8}
+.article h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(30px,4.4vw,46px);line-height:1.16;letter-spacing:-.04em;font-weight:700;margin:22px 0 18px}
+.article .intro{font-size:19px;line-height:1.7;color:#52525b;padding-bottom:26px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+.article section{margin-top:34px}
+.article h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:650}
+.article section p{color:#3f3f46;line-height:1.85;margin:0}
+.article .limitation{border:0;border-left:2px solid #0a0a0b;background:var(--soft);border-radius:0 12px 12px 0;padding:16px 20px}
+.ref{color:var(--ink);font-size:11px;vertical-align:super;text-decoration:underline;text-underline-offset:2px}
+.sourcebox{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:14px}
+.sourcebox h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.source{border-bottom:1px solid var(--line);padding:18px 0;scroll-margin-top:24px}
+.source a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.source p{margin:8px 0;color:#52525b}
+.small{font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details summary:hover{color:var(--ink)}
+blockquote{margin:12px 0;background:var(--soft);border:0;border-radius:12px;padding:14px 18px;color:#52525b;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.article-actions{border-top:1px solid var(--line);margin-top:38px;padding-top:18px}
+.article-actions .save{font-size:13px;padding:8px 16px}
+.plan{display:grid;gap:8px;margin:0 0 18px;font-size:14px;line-height:1.7}
+.plan div{display:grid;grid-template-columns:82px 1fr;gap:10px}
+.plan b{font-weight:560;color:var(--muted)}
+.readiness{display:inline-flex;background:var(--soft);color:var(--ink);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px}
+.reader-form input:not([type=checkbox]),.reader-form select,.reader-form textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);width:100%}
+.reader-form button{border:0;border-radius:999px;background:#0a0a0b;color:#fff;padding:9px 18px;font-size:13px;font-weight:600}
+.profile-note{border:0;border-left:2px solid #0a0a0b;background:var(--soft);border-radius:0 12px 12px 0;padding:16px 20px}
+.lead-hero{padding:56px 0 8px;text-align:left}
+.lead-hero h1{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:clamp(30px,4.4vw,44px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 12px;font-weight:700}
+.lead-warning{display:inline-flex;background:#fff3e6;color:#8a4b12;border:1px solid #f2d4b3;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:620}
+.lead-hero .lead-date{margin-top:18px}
+.lead-hero .lead-date input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font:inherit;font-size:13px;color:var(--ink)}
+.lead-hero .lead-date button{background:#0a0a0b;border:1px solid #0a0a0b;border-radius:999px;color:#fff;padding:9px 18px;font-size:13px;font-weight:600}
+.lead-hero .lead-date button:hover{opacity:.86}
+.lead-list{gap:16px}
+.lead-card{border:1px solid var(--line);border-left:0;border-radius:var(--radius);background:#fff;padding:30px;transition:border-color .18s,box-shadow .18s}
+.lead-card:hover{border-color:#d9d9de;box-shadow:var(--shadow)}
+.lead-card h2{font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;font-size:26px;line-height:1.25;letter-spacing:-.03em;font-weight:680;margin:12px 0}
+.lead-card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:26px 0 10px}
+.lead-card p{color:#52525b;font-size:14px;line-height:1.78}
+.lead-card blockquote{background:var(--soft);border:0;border-radius:12px;padding:12px 16px;font-size:13px}
+.lead-dims table{font-size:13px;border-collapse:collapse;width:100%}
+.lead-dims th,.lead-dims td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.lead-dims th{color:var(--muted);font-weight:500;width:80px}
+.status-pass{color:#0a0a0b;font-weight:650}.status-unknown{color:#8a4b12;font-weight:650}.status-fail{color:#9a3737;font-weight:650}
+.lead-actions li{margin:12px 0}
+.admin-links a{border:1px solid var(--line);border-radius:14px;background:#fff}
+body:has(.edition-hero,.commercial-detail,.lead-hero) {
+  --paper:#f5f6fa;--ink:#18223a;--muted:#526078;--line:#dfe5f1;--soft:#edf1fb;--green:#344fb0;--tint:#eaf0ff;
+  background:var(--paper);font-family:InterBrand,Inter,-apple-system,'PingFang SC',sans-serif;
+}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:min(1160px,calc(100% - 64px))}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:67px;border-bottom-color:var(--line)}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:17px;letter-spacing:-.02em}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{gap:4px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{border-radius:999px;padding:7px 13px}
+body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a.active{background:var(--tint);color:var(--green)}
+.top .mark{color:var(--green)}
+.edition-hero,.commercial-hero,.lead-hero{border:1px solid var(--line);border-radius:26px}
+.edition-hero{
+  background:linear-gradient(118deg,#e2ebff 2%,#eef0ff 60%,#e7def6 100%);border-color:#dce3f7;
+  display:grid;justify-items:center;gap:24px;margin:24px 0 14px;padding:clamp(34px,5vw,64px) 24px;
+}
+.edition-hero h1,.commercial-hero h1,.lead-hero h1{
+  font-size:clamp(36px,5.9vw,68px);line-height:1.12;letter-spacing:-.045em;font-weight:710;
+  max-width:16em;margin:0;text-wrap:balance;
+}
+.edition-hero p,.commercial-hero p,.lead-hero p{color:var(--muted);max-width:43em;margin:0}
+.edition-hero .eyebrow{color:#425aa5;letter-spacing:.12em;font-weight:700;font-size:12px;margin:0 auto 11px}
+.edition-hero h1{margin:0 auto 14px}
+.edition-hero .datebox{
+  display:flex;gap:8px;border:0;padding:0;color:var(--muted);justify-content:center;line-height:1.35
+}
+.edition-hero .datebox b{font:650 15px/1.3 InterBrand,Inter,sans-serif;color:var(--ink)}
+.reader-actions a{border-color:#cfd9f0;background:#f9faff;color:var(--green);font-weight:650}
+.reader-actions a:hover{background:#fff;border-color:#aebce5}
+.reader-actions a.reader-primary,.commercial-card .read,.commercial-detail .save.on{
+  background:var(--green);border-color:var(--green);color:#fff
+}
+.reader-actions a.reader-primary:hover,.commercial-card .read:hover{background:#29429d;border-color:#29429d;color:#fff}
+.section-head:has(+.business-cards){margin-top:34px}
+.news .kind{color:#28684f}
+.commercial-card{background:linear-gradient(#f3f6ff,#fff 65%)}
+.commercial-card[data-category=market_shift]{background:linear-gradient(#eff7f4,#fff 65%)}
+.commercial-card[data-category=unmet_need]{background:linear-gradient(#f6f1fd,#fff 65%)}
+.commercial-card .kicker{color:#344fb0;font-size:12px;letter-spacing:.055em}
+.commercial-card[data-category=market_shift] .kicker{color:#356459}
+.commercial-card[data-category=unmet_need] .kicker{color:#674895}
+.commercial-card h3 a:hover{color:var(--green)}
+.commercial-detail,.commercial-card,.lead-list{--ink:#18223a;--muted:#526078;--line:#dfe5f1;--green:#344fb0;--tint:#edf1ff}
+.commercial-detail{margin:20px 0 58px}
+.commercial-hero{
+  background:linear-gradient(115deg,#edf3ff,#f4f2ff);
+  padding:clamp(23px,4.3vw,48px);margin:12px 0 20px;
+}
+.commercial-hero > p:first-child{
+  background:#e0e8fc;color:#344982;border-radius:999px;padding:4px 11px;font-size:12px;letter-spacing:.035em
+}
+.commercial-hero h1{font-size:clamp(29px,4.4vw,52px);margin:12px 0 13px}
+.commercial-layout{grid-template-columns:minmax(176px,210px) minmax(0,1fr);gap:18px}
+.commercial-index,.lead-index{
+  display:block;border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px
+}
+.commercial-index ul,.lead-index ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.commercial-index a,.lead-index a{
+  display:block;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;color:var(--ink)
+}
+.commercial-index a:hover,.commercial-index a[aria-current=location],.lead-index a:hover{
+  background:var(--tint);color:var(--green)
+}
+.commercial-index a[href="#commercial-evidence"],.lead-index a[href$="-evidence"]{color:var(--green);font-weight:680}
+.commercial-body{border:1px solid var(--line);border-radius:20px;padding:0 clamp(22px,4vw,52px);background:#fff}
+.commercial-body h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;font-weight:690}
+.commercial-body p{color:#3a4660;line-height:1.85}
+.commercial-money div,.commercial-rivals article{background:var(--soft);border-radius:14px}
+.commercial-money .base{background:#e5eeff;color:#243b85;border-color:#d4dffc}
+.commercial-glance{margin:23px 0 0;border-color:var(--line);border-radius:15px;background:#f5f7fd}
+.commercial-glance div{padding:12px 15px}
+.commercial-glance dt{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.commercial-glance dd{font-weight:600;font-size:14px}
+.commercial-detail .ref,.commercial-body .source a,.lead-evidence a,.lead-chapter .ref{color:var(--green)}
+.lead-hero{background:#f9f0e7;border-color:#eddfcf;text-align:left;padding:24px 30px;margin:22px 0 14px}
+.lead-hero h1{font-size:clamp(32px,4.5vw,50px);margin:7px 0 9px}
+.lead-hero .lead-date button{background:#795121;border-color:#795121}
+.lead-hero .lead-warning,.lead-list .lead-card .lead-warning{background:#fff8ee;color:#795121;border-color:#edddc7}
+.lead-list .lead-card{padding:clamp(18px,4vw,38px);box-shadow:0 5px 24px rgba(36,49,80,.035)}
+.lead-card h2{margin-bottom:16px}
+.lead-index{background:#f5f7fd}
+.lead-index ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lead-chapter{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.lead-chapter:last-child{padding-bottom:0;border:0}
+.lead-card .lead-chapter h3{
+  margin:0 0 9px;color:var(--ink);font-size:clamp(19px,2.6vw,24px);line-height:1.35;letter-spacing:-.018em
+}
+.lead-chapter p{margin:5px 0 0}
+.lead-chapter h4{margin:18px 0 8px;font-size:14px}
+.lead-evidence{display:grid;gap:8px;margin:12px 0;padding-left:24px}
+.lead-evidence a{text-decoration:underline;text-underline-offset:3px}
+.lead-evidence li:target{background:var(--tint);outline-color:#829be0}
+.commercial-audit,.commercial-lead-audit{background:#f5f7fd}
+.commercial-detail :focus-visible,.commercial-card :focus-visible,.lead-list :focus-visible{outline-color:#344fb0}
+.lead-market-evidence{overflow-x:auto}
+@media(max-width:820px){
+  .commercial-index ul,.lead-index ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}
+}
+@media(max-width:480px){
+  .edition-hero,.commercial-hero,.lead-hero{border-radius:20px}
+  .edition-hero{gap:19px;padding:30px 16px}
+  .commercial-hero{padding:19px 17px}
+  .lead-hero{padding:17px 18px}
+  .commercial-index ul,.lead-index ul{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+  .commercial-index a,.lead-index a{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.read,.save,.lead-card,nav a{transition:none}
+  .card:hover{transform:none}
+}
+@media(max-width:820px){
+  .wrap,body:has(.edition-hero,.commercial-detail,.lead-hero) .wrap{width:calc(100% - 32px)}
+  .top,body:has(.edition-hero,.commercial-detail,.lead-hero) .top{height:62px;gap:10px}
+  .brand,body:has(.edition-hero,.commercial-detail,.lead-hero) .top .brand{font-size:15px;white-space:nowrap;flex-shrink:0;gap:6px}
+  .mark{width:19px;height:19px}
+  nav,body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav{overflow-x:auto;flex-wrap:nowrap;gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a,body:has(.edition-hero,.commercial-detail,.lead-hero) .top nav a{padding:6px 9px;font-size:12px;white-space:nowrap}
+  .hero{padding:48px 0 30px}.hero h1{font-size:clamp(34px,9vw,52px)}
+  .cards,.news-grid{grid-template-columns:1fr}
+  .card,.card.lead,.lead-card{padding:22px}
+  .card.lead h3{font-size:26px}
+  .article h1{font-size:30px}.article .intro{font-size:17px}
+  .commercial-layout{display:flex;flex-direction:column;gap:12px}.commercial-layout>*{width:100%}
+  .commercial-index{position:static}.commercial-body{padding:0 20px}
+  .commercial-money{grid-template-columns:1fr}
+  .plan div{grid-template-columns:72px 1fr}
+  footer{margin-top:44px;flex-direction:column;gap:6px}
+}
 </style></head><body><div class="wrap">
 <header class="top"><a class="brand" href="/business-radar-reading/" aria-label="生意雷达首页"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><path d="M16 3v13l9-9M3 16h13v13" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>生意雷达</a><nav aria-label="主导航"><a href="/business-radar-reading/" class="active" aria-current=page>今日精选</a><a href="/business-radar-reading/insights/" class="">认知资讯</a><a href="/business-radar-reading/leads/" class="">线索</a><a href="/business-radar-reading/archive/" class="">往期</a></nav></header>
-<main><article class="article"><a class="back" href="/business-radar-reading/day/2026-10-25/">← 返回 2026-10-25 精选</a><div style="margin-top:24px"><div class="kicker"><span class="kind">模式借鉴</span><span>2022年2月、2026年5月中标公告，2025年10月与2026年招标文件（未注明最终成交日期）</span><span>刊期 2026-10-25</span></div></div><h1>航食冷冻面团靠招标拿单：限价、年合同与月结45天</h1><p class="intro">厦门航空连续以公开招标采购冷冻面团，东航食品(美心)为丹麦圈、全麦面包胚设含税最高限价并按年定量，广州白云机场铂尔曼酒店则用年度限价、分批订单和月结45天锁供应。它说明B2B冷冻面团是有真实采购与年合同的生意，但单价被限价压透明，中标方是集团内食品企业；外部新进入者要过食品许可、冷链和投标资质，材料还看不出限价下的利润。</p><section><h2>需求、支出与竞争缺口</h2><div class="plan"><div><b>重复任务</b><span>航空配餐和酒店餐饮需要稳定规格的冷冻面团半成品，以减少现场制作环节并统一品质。采购文件对克重、尺寸、冷冻保存温度、保质期和速冻生制非即食作出明确规定<a class="ref" href="#source-2" aria-label="来源2">[2]</a>，说明需求是标准化食材供应，不是临时性采购。</span></div><div><b>支出依据</b><span>厦门航空冷冻面团熟胚与冷冻面团项目均有公开中标结果和中标金额<a class="ref" href="#source-1" aria-label="来源1">[1]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a><a class="ref" href="#source-6" aria-label="来源6">[6]</a>；东航食品(美心)为丹麦圈、全麦面包胚设含税最高限价和年度参考量<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；铂尔曼酒店设年度含税总价限价并约定月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。这些是采购与成交文件，不是回款凭证。</span></div><div><b>现成替代</b><span>现有替代是航食企业自有中央厨房和体系内食品公司，如佰翔空厨依托集团多基地生产并向航空公司、高铁、连锁商超供货<a class="ref" href="#source-5" aria-label="来源5">[5]</a>。外部供应商的替代路径只能是代工或代理，材料未显示其他独立中小供应商的进入案例。</span></div><div><b>切入差异</b><span>假设性的进入切口是与已有中央工厂的区域食品企业合作，以制造商或授权代理商身份参与同类航食招标，先承接单一规格的冷冻面团订单。这是同一付款任务下的投标供货，不是咨询、报告或渠道对接，且材料未证明该切口可行。</span></div><div><b>买家入口</b><span>进入需通过公开招标或网上竞价，提交食品生产许可证或食品经营许可证及制造商授权，并具备冷链配送和分批交付能力<a class="ref" href="#source-2" aria-label="来源2">[2]</a><a class="ref" href="#source-3" aria-label="来源3">[3]</a>。材料未披露新进入者的获客渠道、投标成功率和客户关系建立方式，读者是否具备这些条件未知。</span></div><div><b>证据边界</b><span>中标公告只证明成交，不证明实际回款、履约、单位成本或毛利率；东航美心项目为第三次招标，前次流标或废标原因未核；铂尔曼采购文件混入保安外包模板文字，实际成交供应商和成交价未取得；中标方为集团体系内企业，不能据此推断外部复制可行。</span></div></div></section><section><h2>可学之处与进入难点</h2><p class="small">经营案例 · 以下为结合档案提出的方案与规划估算，不是已成交数据。</p><div class="plan"><div><b>付款客户</b><span>航空公司配餐部门、机场酒店餐饮部门，采购标的为冷冻面团熟胚、丹麦圈、全麦面包胚等标准化半成品。实际买家是具备中央工厂验收能力的航食与酒店集团，不是终端消费者或个人烘焙店。</span></div><div><b>经营产品</b><span>按客户配方与规格批量生产冷冻面团，经冷链配送到指定地点，按年合同与分批订单供货。产品单价受含税最高限价约束，结算为月结，属B2B食材供应而非代运营或软件服务。</span></div><div><b>成立后扩大</b><span>原生意靠多签航食、酒店和连锁烘焙客户扩大供货量，以同一中央工厂摊薄加工与冷链固定成本。原文可见瓶颈是冷链配送半径、单客采购量受参考量限制、客户高度集中，且中标方为体系内企业，外部供应商持续获客路径未披露。</span></div><div><b>规模瓶颈</b><span>单价由含税最高限价约束、议价空间有限；中标方与采购方同属厦门翔业体系[5][6]，外部新进入者缺少可核实的获客路径；航食与酒店客户集中，冷链半径和产能利用率决定扩张边界。中标金额与采购公告均不证明回款或利润。</span></div><div><b>扩大依据与假设</b><span>厦门航空两次公开招标均有中标结果<a class="ref" href="#source-1" aria-label="来源1">[1]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a><a class="ref" href="#source-6" aria-label="来源6">[6]</a>；东航食品(美心)招标给出丹麦圈与全麦面包胚含税最高限价和约82.7万、72.7万个/年的参考量，合同期1年<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；铂尔曼酒店年度限价、12个月服务期、分批订单和月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>；佰翔空厨产品面向航空公司、高铁、连锁商超和餐饮企业<a class="ref" href="#source-5" aria-label="来源5">[5]</a>。</span></div><div><b>买家支出与可触达市场</b><span>已发生支出包括厦航两次冷冻面团项目金额、东航美心含税限价与年度参考量、酒店年度限价[1][2][3][6]；可触达细分市场是区域航食、机场酒店和连锁烘焙，但外部供应商获客仍走招标，竞争边界和实际中标概率未证实。</span></div></div></section><section><h2>来源披露的金额</h2><p>冷冻面团熟胚项目中标金额：22,185,000人民币，一次；2021-SH971项目一批；合同金额，非回款。<a class="ref" href="#source-1" aria-label="来源1">[1]</a></p><details><summary>查看财务事实原文</summary><blockquote>中标金额：22,185,000.00元</blockquote></details><p>东航美心丹麦圈含税最高限价：1.2人民币，每单位；每个，含税；标价，非实付。<a class="ref" href="#source-2" aria-label="来源2">[2]</a></p><details><summary>查看财务事实原文</summary><blockquote>最高限价：丹麦圈1.2元/个（含税）</blockquote></details><p>东航美心全麦面包胚含税最高限价：0.8人民币，每单位；每个，含税；标价，非实付。<a class="ref" href="#source-2" aria-label="来源2">[2]</a></p><details><summary>查看财务事实原文</summary><blockquote>全麦面包胚0.8元/个（含税）</blockquote></details><p>铂尔曼酒店冷冻面团及面包类项目含税总价限价：423,488.16人民币，每年；年度预估需求总量，服务期12个月；申报货值，非成交价或利润。<a class="ref" href="#source-3" aria-label="来源3">[3]</a></p><details><summary>查看财务事实原文</summary><blockquote>含税总价限价（元） 备注 1 冷冻面团及面包类采购 详见附件：2025年铂尔曼大酒店冷冻面团及面包类采购清单 详见附件：2025年铂尔曼大酒店冷冻面团及面包类采购清单 423,488.16</blockquote></details><p>厦航冷冻面团二次采购中标金额：3,193,100人民币，一次；MFZC26033004项目一批；合同金额，非回款。<a class="ref" href="#source-6" aria-label="来源6">[6]</a></p><details><summary>查看财务事实原文</summary><blockquote>中标(成交)金额(人民币，元)： 3193100</blockquote></details></section><section class=""><h2>具体发生了什么</h2><p>厦门航空2021-SH971冷冻面团熟胚公开招标，中标方为厦门佰翔空厨食品有限公司，中标金额〔金额省略，不可补写〕，采购人为厦门航空有限公司<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。2026年厦航冷冻面团采购项目（二次）中标人仍为厦门佰翔空厨，中标金额〔金额省略，不可补写〕，内容为冷冻面团一批<a class="ref" href="#source-6" aria-label="来源6">[6]</a>。东航食品(美心)2026年冷冻面团第三次招标为丹麦圈设含税最高限价〔金额省略，不可补写〕/个、参考量约827个/年（原文数字部分被遮挡），全麦面包胚〔金额省略，不可补写〕/个、727,258个/年，合同期1年<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。铂尔曼大酒店2025年项目含税总价限价〔金额省略，不可补写〕、服务期12个月、月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</p></section><section class=""><h2>钱怎样流动</h2><p>航空公司配餐部门、东航食品和机场酒店是付款方；供应商按标准配方生产冷冻面团，经冷链分批送到指定地点，按订单结算。价格由招标限价和竞价决定，月结45天形成账期；中标金额不等于回款，限价不等于成交价，中标方成本、产能与毛利未披露。</p></section><section class=""><h2>为什么值得看</h2><p>读者常把采购公告当订单，这里能看到更完整的机制：航食与酒店按年定参考量，用最高限价锁单价，再按订单分批送货。付款方持续、需求重复，但利润空间由限价和投标资质决定，不是靠找客户就能复制。我的推断：这类生意更像中央工厂的产能生意，个人只能以区域代工或贸易层研究进入。</p></section><section class=""><h2>我们的判断</h2><p>值得作为经营案例研究：它把客户集中、单价透明、冷链半径和账期四件事同时摆出来。外部进入者的关键不是会做面包，而是能否在限价内维持产能利用率和配送成本；材料未证明新进入者可以做到。</p></section><section class="limitation"><h2>一个具体限制</h2><p>厦门航空中标方厦门佰翔空厨与采购方厦门航空同属厦门翔业体系，集团介绍其有厦门、福州、青岛、西藏四个食品生产基地<a class="ref" href="#source-5" aria-label="来源5">[5]</a>；这类体系内供给关系无法由外部创业者复制。</p></section><div class="sourcebox"><h2>来源与事实依据</h2><p class="small">摘录匹配只表示文字与页面一致；经营数据仍须按来源性质理解。判断与推断见上文。</p><div class="source" id="source-1"><a href="https://bid.10huan.com/2022/zhb/02-11/zhb22475.html" target="_blank" rel="noopener noreferrer">[1] 厦门务实-公开招标-2021-SH971冷冻面团熟胚中标结果公告</a><p class="small">十环招标网 · 2022-02-11 · 摘录与页面匹配</p><p>厦门航空冷冻面团熟胚公开招标的中标方与项目金额</p><p class="small">证据边界：中标公告不证明回款、履约或利润；金额为一批项目而非年度收入</p><details><summary>查看原文摘录</summary><blockquote>中标供应商名称：厦门佰翔空厨食品有限公司</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-2"><a href="https://www.qianlima.com/bid-619012946.html" target="_blank" rel="noopener noreferrer">[2] 东航食品(美心）冷冻面团2026年采购项目（第三次招标）</a><p class="small">千里马招标网 · 来源未标日期 · 摘录与页面匹配</p><p>东航美心冷冻面团的含税限价、参考量与合同期</p><p class="small">证据边界：第三次招标公告不是中标结果，参考量与限价不等于实际采购量和成交价</p><details><summary>查看原文摘录</summary><blockquote>最高限价：丹麦圈1.2元/个（含税）；全麦面包胚0.8元/个（含税）</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-3"><a href="https://guangdong.jianyu360.cn/jybx/20251021_2510205631024.html" target="_blank" rel="noopener noreferrer">[3] 广州白云国际机场股份有限公司铂尔曼大酒店2025年冷冻面团及面包类项目公告</a><p class="small">剑鱼标讯 · 2025-10-20 · 摘录与页面匹配</p><p>酒店冷冻面团项目的年度限价、服务期与账期条款</p><p class="small">证据边界：采购文件与限价，未见成交供应商和成交金额；限价不等于实收；文件含混入的保安模板文字</p><details><summary>查看原文摘录</summary><blockquote>2、货款结算：甲乙双方于每月15日前核对货款，甲方月结45天内支付货款，乙方应提供相应有效的增值税专用发票（13%）。</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-4"><a href="https://rescms.xiamenair.cn/brandnew_CN/about/purchase-notice/notice202605152160.html" target="_blank" rel="noopener noreferrer">[4] 厦航冷冻面团采购项目（二次）评标结果公示</a><p class="small">厦门航空 · 2026-05-15 · 摘录与页面匹配</p><p>2026年厦航冷冻面团二次招标的中标候选人与报价</p><p class="small">证据边界：评标公示只证明候选，不是最终合同或回款；报价不等于利润</p><details><summary>查看原文摘录</summary><blockquote>第1中标（成交）候选人：厦门佰翔空厨食品有限公司，报价：3193100（人民币，元）</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-5"><a href="https://www.iport.com.cn/col67/index.html" target="_blank" rel="noopener noreferrer">[5] 厦门翔业集团有限公司-食品产业</a><p class="small">厦门翔业集团有限公司 · 来源未标日期 · 摘录与页面匹配</p><p>中标方佰翔空厨的集团背景、生产基地与客户类型</p><p class="small">证据边界：集团品牌介绍，无财务、成本、产能利用率或客户付款数据</p><details><summary>查看原文摘录</summary><blockquote>拥有厦门、福州、青岛、西藏四个生产基地</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-6"><a href="https://www.xiamenair.com/brandnew_CN/contents/4660/98911.html" target="_blank" rel="noopener noreferrer">[6] 厦航冷冻面团采购项目（二次）中标公告</a><p class="small">厦门航空 · 2026-05-26 · 摘录与页面匹配</p><p>2026年厦航冷冻面团采购的最终中标人与成交金额</p><p class="small">证据边界：中标公告不证明回款或利润；一批未给数量，不能算单价和规模</p><details><summary>查看原文摘录</summary><blockquote>中标人(成交供应商)名称： 厦门佰翔空厨食品有限公司</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div></div><div class="article-actions"><a class="back" href="/business-radar-reading/day/2026-10-25/">← 返回2026-10-25 精选</a></div></article></main><footer><span>少量精选，留一点时间给自己的判断。</span></footer></div></body></html>
+<main><article class="commercial-detail"><a class="back" href="/business-radar-reading/day/2026-10-25/">← 返回 2026-10-25 精选</a><header class="commercial-hero"><p class="small">历史商业稿 · 2026-10-25</p><h1>航食冷冻面团靠招标拿单：限价、年合同与月结45天</h1><p class="intro">厦门航空连续以公开招标采购冷冻面团，东航食品(美心)为丹麦圈、全麦面包胚设含税最高限价并按年定量，广州白云机场铂尔曼酒店则用年度限价、分批订单和月结45天锁供应。它说明B2B冷冻面团是有真实采购与年合同的生意，但单价被限价压透明，中标方是集团内食品企业；外部新进入者要过食品许可、冷链和投标资质，材料还看不出限价下的利润。</p></header><div class="commercial-layout"><nav class="commercial-index" aria-label="商业稿目录"><ul><li><a href="#commercial-background">背景</a></li><li><a href="#commercial-offer">内容</a></li><li><a href="#commercial-economics">利润</a></li><li><a href="#commercial-fit">团队适配与外部竞争</a></li><li><a href="#commercial-execution">执行</a></li><li><a href="#commercial-evidence">来源与证据</a></li></ul></nav><div class="commercial-body"><section id="commercial-background"><h2>背景</h2><section class=""><h3>具体发生了什么</h3><p>厦门航空2021-SH971冷冻面团熟胚公开招标，中标方为厦门佰翔空厨食品有限公司，中标金额〔金额省略，不可补写〕，采购人为厦门航空有限公司<a class="ref" href="#source-1" aria-label="来源1">[1]</a>。2026年厦航冷冻面团采购项目（二次）中标人仍为厦门佰翔空厨，中标金额〔金额省略，不可补写〕，内容为冷冻面团一批<a class="ref" href="#source-6" aria-label="来源6">[6]</a>。东航食品(美心)2026年冷冻面团第三次招标为丹麦圈设含税最高限价〔金额省略，不可补写〕/个、参考量约827个/年（原文数字部分被遮挡），全麦面包胚〔金额省略，不可补写〕/个、727,258个/年，合同期1年<a class="ref" href="#source-2" aria-label="来源2">[2]</a>。铂尔曼大酒店2025年项目含税总价限价〔金额省略，不可补写〕、服务期12个月、月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。</p></section><section class=""><h3>为什么值得看</h3><p>读者常把采购公告当订单，这里能看到更完整的机制：航食与酒店按年定参考量，用最高限价锁单价，再按订单分批送货。付款方持续、需求重复，但利润空间由限价和投标资质决定，不是靠找客户就能复制。我的推断：这类生意更像中央工厂的产能生意，个人只能以区域代工或贸易层研究进入。</p></section></section><section id="commercial-offer"><h2>内容</h2><section><h3>需求、支出与竞争缺口</h3><div class="plan"><div><b>重复任务</b><span>航空配餐和酒店餐饮需要稳定规格的冷冻面团半成品，以减少现场制作环节并统一品质。采购文件对克重、尺寸、冷冻保存温度、保质期和速冻生制非即食作出明确规定<a class="ref" href="#source-2" aria-label="来源2">[2]</a>，说明需求是标准化食材供应，不是临时性采购。</span></div><div><b>支出依据</b><span>厦门航空冷冻面团熟胚与冷冻面团项目均有公开中标结果和中标金额<a class="ref" href="#source-1" aria-label="来源1">[1]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a><a class="ref" href="#source-6" aria-label="来源6">[6]</a>；东航食品(美心)为丹麦圈、全麦面包胚设含税最高限价和年度参考量<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；铂尔曼酒店设年度含税总价限价并约定月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>。这些是采购与成交文件，不是回款凭证。</span></div><div><b>现成替代</b><span>现有替代是航食企业自有中央厨房和体系内食品公司，如佰翔空厨依托集团多基地生产并向航空公司、高铁、连锁商超供货<a class="ref" href="#source-5" aria-label="来源5">[5]</a>。外部供应商的替代路径只能是代工或代理，材料未显示其他独立中小供应商的进入案例。</span></div><div><b>切入差异</b><span>假设性的进入切口是与已有中央工厂的区域食品企业合作，以制造商或授权代理商身份参与同类航食招标，先承接单一规格的冷冻面团订单。这是同一付款任务下的投标供货，不是咨询、报告或渠道对接，且材料未证明该切口可行。</span></div><div><b>买家入口</b><span>进入需通过公开招标或网上竞价，提交食品生产许可证或食品经营许可证及制造商授权，并具备冷链配送和分批交付能力<a class="ref" href="#source-2" aria-label="来源2">[2]</a><a class="ref" href="#source-3" aria-label="来源3">[3]</a>。材料未披露新进入者的获客渠道、投标成功率和客户关系建立方式，读者是否具备这些条件未知。</span></div><div><b>证据边界</b><span>中标公告只证明成交，不证明实际回款、履约、单位成本或毛利率；东航美心项目为第三次招标，前次流标或废标原因未核；铂尔曼采购文件混入保安外包模板文字，实际成交供应商和成交价未取得；中标方为集团体系内企业，不能据此推断外部复制可行。</span></div></div></section><section class=""><h3>钱怎样流动</h3><p>航空公司配餐部门、东航食品和机场酒店是付款方；供应商按标准配方生产冷冻面团，经冷链分批送到指定地点，按订单结算。价格由招标限价和竞价决定，月结45天形成账期；中标金额不等于回款，限价不等于成交价，中标方成本、产能与毛利未披露。</p></section></section><section id="commercial-economics"><h2>利润</h2><section><h3>来源披露的金额</h3><p>冷冻面团熟胚项目中标金额：22,185,000人民币，一次；2021-SH971项目一批；合同金额，非回款。<a class="ref" href="#source-1" aria-label="来源1">[1]</a></p><details><summary>查看财务事实原文</summary><blockquote>中标金额：22,185,000.00元</blockquote></details><p>东航美心丹麦圈含税最高限价：1.2人民币，每单位；每个，含税；标价，非实付。<a class="ref" href="#source-2" aria-label="来源2">[2]</a></p><details><summary>查看财务事实原文</summary><blockquote>最高限价：丹麦圈1.2元/个（含税）</blockquote></details><p>东航美心全麦面包胚含税最高限价：0.8人民币，每单位；每个，含税；标价，非实付。<a class="ref" href="#source-2" aria-label="来源2">[2]</a></p><details><summary>查看财务事实原文</summary><blockquote>全麦面包胚0.8元/个（含税）</blockquote></details><p>铂尔曼酒店冷冻面团及面包类项目含税总价限价：423,488.16人民币，每年；年度预估需求总量，服务期12个月；申报货值，非成交价或利润。<a class="ref" href="#source-3" aria-label="来源3">[3]</a></p><details><summary>查看财务事实原文</summary><blockquote>含税总价限价（元） 备注 1 冷冻面团及面包类采购 详见附件：2025年铂尔曼大酒店冷冻面团及面包类采购清单 详见附件：2025年铂尔曼大酒店冷冻面团及面包类采购清单 423,488.16</blockquote></details><p>厦航冷冻面团二次采购中标金额：3,193,100人民币，一次；MFZC26033004项目一批；合同金额，非回款。<a class="ref" href="#source-6" aria-label="来源6">[6]</a></p><details><summary>查看财务事实原文</summary><blockquote>中标(成交)金额(人民币，元)： 3193100</blockquote></details></section></section><section id="commercial-fit"><h2>团队适配与外部竞争</h2><section class=""><h3>我们的判断</h3><p>值得作为经营案例研究：它把客户集中、单价透明、冷链半径和账期四件事同时摆出来。外部进入者的关键不是会做面包，而是能否在限价内维持产能利用率和配送成本；材料未证明新进入者可以做到。</p></section><section class="limitation"><h3>一个具体限制</h3><p>厦门航空中标方厦门佰翔空厨与采购方厦门航空同属厦门翔业体系，集团介绍其有厦门、福州、青岛、西藏四个食品生产基地<a class="ref" href="#source-5" aria-label="来源5">[5]</a>；这类体系内供给关系无法由外部创业者复制。</p></section></section><section id="commercial-execution"><h2>执行</h2><section><h3>可学之处与进入难点</h3><p class="small">经营案例 · 以下为结合档案提出的方案与规划估算，不是已成交数据。</p><div class="plan"><div><b>付款客户</b><span>航空公司配餐部门、机场酒店餐饮部门，采购标的为冷冻面团熟胚、丹麦圈、全麦面包胚等标准化半成品。实际买家是具备中央工厂验收能力的航食与酒店集团，不是终端消费者或个人烘焙店。</span></div><div><b>经营产品</b><span>按客户配方与规格批量生产冷冻面团，经冷链配送到指定地点，按年合同与分批订单供货。产品单价受含税最高限价约束，结算为月结，属B2B食材供应而非代运营或软件服务。</span></div><div><b>成立后扩大</b><span>原生意靠多签航食、酒店和连锁烘焙客户扩大供货量，以同一中央工厂摊薄加工与冷链固定成本。原文可见瓶颈是冷链配送半径、单客采购量受参考量限制、客户高度集中，且中标方为体系内企业，外部供应商持续获客路径未披露。</span></div><div><b>规模瓶颈</b><span>单价由含税最高限价约束、议价空间有限；中标方与采购方同属厦门翔业体系[5][6]，外部新进入者缺少可核实的获客路径；航食与酒店客户集中，冷链半径和产能利用率决定扩张边界。中标金额与采购公告均不证明回款或利润。</span></div><div><b>扩大依据与假设</b><span>厦门航空两次公开招标均有中标结果<a class="ref" href="#source-1" aria-label="来源1">[1]</a><a class="ref" href="#source-4" aria-label="来源4">[4]</a><a class="ref" href="#source-6" aria-label="来源6">[6]</a>；东航食品(美心)招标给出丹麦圈与全麦面包胚含税最高限价和约82.7万、72.7万个/年的参考量，合同期1年<a class="ref" href="#source-2" aria-label="来源2">[2]</a>；铂尔曼酒店年度限价、12个月服务期、分批订单和月结45天<a class="ref" href="#source-3" aria-label="来源3">[3]</a>；佰翔空厨产品面向航空公司、高铁、连锁商超和餐饮企业<a class="ref" href="#source-5" aria-label="来源5">[5]</a>。</span></div><div><b>买家支出与可触达市场</b><span>已发生支出包括厦航两次冷冻面团项目金额、东航美心含税限价与年度参考量、酒店年度限价[1][2][3][6]；可触达细分市场是区域航食、机场酒店和连锁烘焙，但外部供应商获客仍走招标，竞争边界和实际中标概率未证实。</span></div></div></section></section><section id="commercial-evidence"><h2>来源与证据</h2><div class="commercial-sources"><p class="small">摘录匹配只表示文字与页面一致；经营数据仍须按来源性质理解。判断与推断见上文。</p><div class="source" id="source-1"><a href="https://bid.10huan.com/2022/zhb/02-11/zhb22475.html" target="_blank" rel="noopener noreferrer">[1] 厦门务实-公开招标-2021-SH971冷冻面团熟胚中标结果公告</a><p class="small">十环招标网 · 2022-02-11 · 摘录与页面匹配</p><p>厦门航空冷冻面团熟胚公开招标的中标方与项目金额</p><p class="small">证据边界：中标公告不证明回款、履约或利润；金额为一批项目而非年度收入</p><details><summary>查看原文摘录</summary><blockquote>中标供应商名称：厦门佰翔空厨食品有限公司</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-2"><a href="https://www.qianlima.com/bid-619012946.html" target="_blank" rel="noopener noreferrer">[2] 东航食品(美心）冷冻面团2026年采购项目（第三次招标）</a><p class="small">千里马招标网 · 来源未标日期 · 摘录与页面匹配</p><p>东航美心冷冻面团的含税限价、参考量与合同期</p><p class="small">证据边界：第三次招标公告不是中标结果，参考量与限价不等于实际采购量和成交价</p><details><summary>查看原文摘录</summary><blockquote>最高限价：丹麦圈1.2元/个（含税）；全麦面包胚0.8元/个（含税）</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-3"><a href="https://guangdong.jianyu360.cn/jybx/20251021_2510205631024.html" target="_blank" rel="noopener noreferrer">[3] 广州白云国际机场股份有限公司铂尔曼大酒店2025年冷冻面团及面包类项目公告</a><p class="small">剑鱼标讯 · 2025-10-20 · 摘录与页面匹配</p><p>酒店冷冻面团项目的年度限价、服务期与账期条款</p><p class="small">证据边界：采购文件与限价，未见成交供应商和成交金额；限价不等于实收；文件含混入的保安模板文字</p><details><summary>查看原文摘录</summary><blockquote>2、货款结算：甲乙双方于每月15日前核对货款，甲方月结45天内支付货款，乙方应提供相应有效的增值税专用发票（13%）。</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-4"><a href="https://rescms.xiamenair.cn/brandnew_CN/about/purchase-notice/notice202605152160.html" target="_blank" rel="noopener noreferrer">[4] 厦航冷冻面团采购项目（二次）评标结果公示</a><p class="small">厦门航空 · 2026-05-15 · 摘录与页面匹配</p><p>2026年厦航冷冻面团二次招标的中标候选人与报价</p><p class="small">证据边界：评标公示只证明候选，不是最终合同或回款；报价不等于利润</p><details><summary>查看原文摘录</summary><blockquote>第1中标（成交）候选人：厦门佰翔空厨食品有限公司，报价：3193100（人民币，元）</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-5"><a href="https://www.iport.com.cn/col67/index.html" target="_blank" rel="noopener noreferrer">[5] 厦门翔业集团有限公司-食品产业</a><p class="small">厦门翔业集团有限公司 · 来源未标日期 · 摘录与页面匹配</p><p>中标方佰翔空厨的集团背景、生产基地与客户类型</p><p class="small">证据边界：集团品牌介绍，无财务、成本、产能利用率或客户付款数据</p><details><summary>查看原文摘录</summary><blockquote>拥有厦门、福州、青岛、西藏四个生产基地</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div><div class="source" id="source-6"><a href="https://www.xiamenair.com/brandnew_CN/contents/4660/98911.html" target="_blank" rel="noopener noreferrer">[6] 厦航冷冻面团采购项目（二次）中标公告</a><p class="small">厦门航空 · 2026-05-26 · 摘录与页面匹配</p><p>2026年厦航冷冻面团采购的最终中标人与成交金额</p><p class="small">证据边界：中标公告不证明回款或利润；一批未给数量，不能算单价和规模</p><details><summary>查看原文摘录</summary><blockquote>中标人(成交供应商)名称： 厦门佰翔空厨食品有限公司</blockquote><p class="small">核对方式：本轮研究保存的实际原文</p></details></div></div></section><div class="article-actions"><a class="back" href="/business-radar-reading/day/2026-10-25/">← 返回 2026-10-25 精选</a></div></div></div></article></main><footer><span>少量精选，留一点时间给自己的判断。</span></footer></div></body></html>
